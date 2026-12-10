@@ -1,0 +1,90 @@
+.inspection-switch { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.inspection-switch .active, .inspection-samples [aria-pressed="true"] {
+  background: var(--blue-bg);
+  border-color: var(--blue);
+  color: var(--blue-strong);
+}
+.inspection-station {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.inspection-header h3 { margin: 0; }
+.inspection-header p, .inspection-caption { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.inspection-controls, .inspection-actions, .inspection-samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.inspection-controls { justify-content: space-between; align-items: end; }
+.inspection-select { display: grid; gap: 3px; color: var(--body); font-size: 12px; }
+.inspection-select select {
+  max-width: 100%;
+  min-height: 36px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: 5px;
+  font: inherit;
+  padding: 4px 7px;
+}
+.inspection-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(220px, 1fr); gap: 10px; align-items: start; }
+.inspection-pane { margin: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.inspection-pane figcaption, .inspection-pane h4, .inspection-measure-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--subtle);
+  font-size: 13px;
+  font-weight: 700;
+}
+.inspection-pane figcaption code, .inspection-measure-head code { margin-left: auto; color: var(--muted); font: 11px var(--mono); }
+.inspection-image { display: block; width: 100%; height: auto; }
+.inspection-image text { fill: #fff; font: 16px var(--mono); }
+.inspection-image-axis { fill: none; stroke: #eceff4; stroke-width: 1.5; }
+.inspection-roi { fill: none; stroke: #68ebff; stroke-width: 2.1; }
+.inspection-roi.rejected { stroke: #ffd17a; }
+.inspection-roi.rejected polygon { stroke-dasharray: 4 3; }
+.inspection-roi text { stroke: #182126; stroke-width: 3; paint-order: stroke; }
+.inspection-edge { fill: none; stroke: #a6fa70; stroke-width: 2.6; }
+.inspection-caption { padding: 5px 9px 8px; font-size: 12px; }
+.inspection-station dl { margin: 0; padding: 0 9px; }
+.inspection-station dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 6px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+.inspection-station dl div + div { border-top: 1px solid var(--line); }
+.inspection-station dt { color: var(--muted); font-size: 12px; }
+.inspection-station dd { margin: 0; font: 650 12px/1.55 var(--mono); overflow-wrap: anywhere; }
+.inspection-decision { padding: 7px 9px; border-radius: 5px; background: var(--subtle); font-size: 13px; }
+.inspection-decision.ready { color: var(--good); background: var(--good-bg); }
+.inspection-decision.blocked { color: var(--warning); background: var(--warning-bg); }
+.inspection-decision p { margin: 2px 0 0; color: inherit; }
+.inspection-measure { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.inspection-measure-head h4 { margin: 0; }
+.inspection-measure > p, .inspection-measure .inspection-grid { padding: 9px; margin: 0; font-size: 13px; }
+.inspection-profile { width: 100%; background: var(--subtle); border-radius: 3px; }
+.inspection-profile text { font: 10px var(--mono); fill: var(--body); }
+.profile-axis { fill: none; stroke: var(--muted); }
+.profile-threshold { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+.profile-curve { fill: none; stroke: var(--blue); stroke-width: 2; }
+.profile-edge { fill: var(--good); stroke: var(--surface); }
+@media (max-width: 720px) {
+  .inspection-grid { grid-template-columns: minmax(0, 1fr); }
+  .inspection-station { padding: 10px; }
+}
+@media (max-width: 400px) {
+  .inspection-select { width: 100%; }
+  .inspection-controls .button { padding-inline: 8px; }
+}

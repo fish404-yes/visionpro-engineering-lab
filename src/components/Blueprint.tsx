@@ -8,6 +8,7 @@ const views: Record<PublishedId, { input: string; tool: string; output: string; 
   '04': { input: 'CURRENT FRAME', tool: 'Read Results', output: 'RESULT GATE', center: 'Request ID', name: '验证本轮采集号，运行卡尺并提取坐标，按请求号验收输出' },
   '05': { input: 'SEARCH IMAGE', tool: 'PMAlign', output: 'PATTERN POSE', center: 'X/Y/Angle', name: 'PMAlign 在运行图搜索模板并返回原点位置与角度' },
   '06': { input: 'MATCHED POSE', tool: 'Fixture', output: 'PRODUCT SPACE', center: 'Product', name: '将 PMAlign 位姿挂接为产品空间，驱动检测 ROI 跟随工件' },
+  '07': { input: 'FIXTURE IMAGE', tool: 'Caliper', output: 'EDGE POINT', center: 'X / Y', name: '通过本帧 Fixture 输出图在产品区域取样并读取边缘坐标' },
 };
 
 export function Blueprint({ lesson }: { lesson: PublishedId }) {

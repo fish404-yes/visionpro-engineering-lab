@@ -1,5 +1,7 @@
-import { Crosshair, ScanLine } from 'lucide-react';
+import { ArrowRight, Crosshair, ScanLine } from 'lucide-react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { captureStationFrame } from '../domain/inspection-store';
 import {
   defaultSearch, evaluateMatch, matchScenes, type MatchScene, minimumScoreGap, type OutputSpace,
   type PatternOrigin, patternOrigins, readPracticePose, toolScoreFloor, type Training, type TrainRegion,
@@ -34,6 +36,7 @@ function Slider({ label, min, max, step, value, shown, onChange }: {
 }
 
 export function PmAlignPractice() {
+  const navigate = useNavigate();
   const [region, setRegion] = useState<TrainRegion>('full');
   const [origin, setOrigin] = useState<PatternOrigin>('center');
   const [training, setTraining] = useState<Training>('untrained');
@@ -135,6 +138,11 @@ export function PmAlignPractice() {
               <div><dt>显示角度</dt><dd>{pose ? pose.degrees.toFixed(1) + '°' : '—'}</dd></div>
             </dl>
             {space === 'metric' && <p className="pma-space-note">示例以图像中心为零点，比例 0.2 mm/px，X 向右、Y 向下。</p>}
+            <button className="button button-primary button-small" type="button" disabled={!pose} onClick={() => {
+              if (!pose || !match.accepted) return;
+              captureStationFrame({ kind: 'lesson05', scene, origin, space, accepted: { ...pose, score: match.accepted.score } });
+              navigate('/lessons/06?bench=1');
+            }}>带本帧进入第 06 课 <ArrowRight size={15} /></button>
           </div>
         </div>
       </section>

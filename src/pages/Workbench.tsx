@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Crosshair, ListChecks } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Crosshair, ListChecks, ScanLine } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Blueprint } from '../components/Blueprint';
 import { allLessons, lessonById, lessonOverview, publishedIds } from '../content/catalog';
@@ -87,6 +87,7 @@ export function Workbench() {
               <ArrowRight size={19} />
             </div>
           </Link>
+          <p><Link className="text-link" to="/lessons/07?bench=1"><ScanLine size={16} /> 同帧卡尺检测 <ArrowRight size={16} /></Link></p>
         </section>
       </div>
 

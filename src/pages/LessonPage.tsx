@@ -1,10 +1,11 @@
 import { ArrowLeft, ArrowRight, Check, ClipboardCheck, Clock, Crosshair } from 'lucide-react';
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { CodeViewer } from '../components/CodeViewer';
 import { CaliperReplay } from '../components/CaliperReplay';
 import { PmAlignPractice } from '../components/PmAlignPractice';
 import { FixturePractice } from '../components/FixturePractice';
+import { InspectionStation } from '../components/InspectionStation';
 import { TechText } from '../components/Format';
 import { Quiz } from '../components/Quiz';
 import { SourceList } from '../components/SourceList';
@@ -27,9 +28,20 @@ function Lesson({ id }: { id: PublishedId }) {
   const overview = lessonOverview[id];
   const next = publishedIds[publishedIds.indexOf(id) + 1];
   const { progress } = useProgress();
+  const { search } = useLocation();
+  const showBench = new URLSearchParams(search).get('bench') === '1';
   const completed = Boolean(progress.lessons[id]?.completedAt);
 
   useEffect(() => { visitLesson(id); }, [id]);
+  useEffect(() => {
+    if (!showBench) return;
+    const frame = requestAnimationFrame(() => {
+      const exercise = document.getElementById('exercise');
+      exercise?.focus({ preventScroll: true });
+      exercise?.scrollIntoView({ block: 'start' });
+    });
+    return () => { cancelAnimationFrame(frame); };
+  }, [id, showBench]);
 
   return (
     <div className="page lesson-page">
@@ -81,7 +93,18 @@ function Lesson({ id }: { id: PublishedId }) {
             </div></div>
             {lesson.exercise.simulator === 'caliper-replay' && <CaliperReplay />}
             {lesson.exercise.simulator === 'pmalign-practice' && <PmAlignPractice />}
-            {lesson.exercise.simulator === 'fixture-practice' && <FixturePractice />}
+            {lesson.exercise.simulator === 'fixture-practice' && (
+              <>
+                <nav className="inspection-switch" aria-label="Fixture 练习模式">
+                  <Link className={'button button-small' + (showBench ? '' : ' active')}
+                    aria-current={showBench ? undefined : 'true'} to="/lessons/06?bench=0">自由 ROI 示教</Link>
+                  <Link className={'button button-small' + (showBench ? ' active' : '')}
+                    aria-current={showBench ? 'true' : undefined} to="/lessons/06?bench=1">同帧排故</Link>
+                </nav>
+                {showBench ? <InspectionStation mode="fixture" /> : <FixturePractice />}
+              </>
+            )}
+            {lesson.exercise.simulator === 'inspection-station' && <InspectionStation mode="caliper" />}
           </section>
           <section id="quiz" className="lesson-section" tabIndex={-1}><h2>课后测试</h2><Quiz id={id} questions={lesson.quiz} /></section>
           <section id="lesson-sources" className="lesson-section" tabIndex={-1}><h2>官方引用</h2><SourceList ids={lesson.sources} /></section>

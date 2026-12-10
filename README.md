@@ -7,13 +7,15 @@
 ## 第一阶段
 
 - 学习工作台、22 课导航、7 个工业项目的目录。
-- 已开放第 01–06 课，覆盖 ToolBlock、C# 工具对象与参数、结果与异常处理、PMAlign 及 Fixture 产品空间。
+- 已开放第 01–07 课，覆盖 ToolBlock、C# 脚本、结果与异常处理、PMAlign、Fixture 及卡尺检测。
 - 第 04 课的卡尺结果回放可检查正常、空结果、禁用、旧帧入站和结果晚到时的端子与下游决策。
 - 第 05 课可练习训练区域、模板原点、搜索窗口、分数门槛以及输出空间和角度单位。
 - 第 06 课可对照像素固定 ROI 与产品 ROI，练习产品坐标和图像像素的双向映射。
+- 第 05–07 课可将同一帧的灰度图、匹配位姿和请求号传到卡尺。第 06 课可注入 ROI 与位姿故障，第 07 课从图像取样，可核对剖面、边缘和双向坐标。
+- [SDK 复验包](https://fish404-yes.github.io/visionpro-engineering-lab/visionpro/fixture-caliper-samples.zip)含三张 8 位 BMP、QuickBuild 接线和浏览器参考端子值。目标 SDK 实测和保存 VPP 仍待完成。
 - 单点抓取实验支持修改模板姿态、示教原点、抓取偏置和标定比例，观察像素坐标、Base 候选及各项拦截原因。
 - 学习记录保存在当前浏览器。可用 JSON 在设备间合并进度。测验与上次学习位置按较新的时间保留，已完成课程与实验验证项合并。
-- 其余 16 课和其他 6 个项目待开发。
+- 其余 15 课和其他 6 个项目待开发。
 
 ## 在本机运行
 
@@ -44,5 +46,6 @@ npm run test:e2e
 - `src/pages/`、`src/components/` 渲染工作台、课程和实验，`src/styles/` 使用共享主题变量。
 - `src/domain/pick.ts` 和 `src/domain/progress.ts` 保存独立的数学与记录处理。
 - `public/diagrams/` 保存用 Archify 生成的抓取流程图及其 JSON 来源。
+- `node scripts/export-fixture-samples.mjs <输出目录>` 生成复验包的图像和参考值。将输出目录内的五个文件压缩为 `public/visionpro/fixture-caliper-samples.zip`。
 
 GitHub Pages 工作流验证并构建站点，再上传静态产物。Vite 使用相对资源路径，课程使用 Hash 路由，课页链接可以直接打开和刷新。

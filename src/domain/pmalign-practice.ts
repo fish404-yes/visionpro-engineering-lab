@@ -37,7 +37,7 @@ export type MatchScene = keyof typeof matchScenes;
 export const defaultSearch = { centerX: 260, width: 280, centerY: 149, height: 184 };
 export const toolScoreFloor = 0.55;
 export const minimumScoreGap = 0.05;
-const millimetersPerPixel = 0.2;
+export const millimetersPerPixel = 0.2;
 export type OutputSpace = 'pixel' | 'metric';
 
 export function trainPattern(region: TrainRegion): Training {

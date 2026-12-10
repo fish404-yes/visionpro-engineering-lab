@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -78,6 +78,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '接续 GetPose 建立产品坐标系，让 ROI 跟随工件，并在产品坐标和图像像素之间双向转换。',
     minutes: 45,
     topics: ['Fixture', 'ROI 跟随', '双向坐标转换'],
+  },
+  '07': {
+    summary: '用同一帧的产品 ROI 测一处孔边，读懂灰度剖面、扫描方向和边缘坐标，并区分卡尺、找线和找圆。',
+    minutes: 45,
+    topics: ['Caliper', '找线与找圆', '同帧测量'],
   },
 };
 

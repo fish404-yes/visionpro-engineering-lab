@@ -31,7 +31,7 @@ export interface LessonContent {
   snippet: CodeExample;
   extraSnippets?: CodeExample[];
   pitfalls: { title: string; text: string }[];
-  exercise: { task: string; checks: string[]; simulator?: 'caliper-replay' | 'pmalign-practice' | 'fixture-practice' };
+  exercise: { task: string; checks: string[]; simulator?: 'caliper-replay' | 'pmalign-practice' | 'fixture-practice' | 'inspection-station' };
   quiz: Question[];
   sources: SourceId[];
 }

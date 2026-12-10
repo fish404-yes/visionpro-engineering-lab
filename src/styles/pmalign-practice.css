@@ -46,6 +46,12 @@
 .pma-search-border { fill: var(--good-bg); fill-opacity: .7; stroke: var(--good); stroke-width: 2; stroke-dasharray: 6 5; }
 .pma-frame .pma-train-label { fill: var(--blue-strong); }
 .pma-frame .pma-search-label { fill: var(--good); }
+.pma-gray-frame .pma-image-axes { stroke: #eceff4; }
+.pma-gray-frame text { fill: #eceff4; }
+.pma-gray-frame .pma-search-border { fill: #77efb9; fill-opacity: .07; stroke: #9af9cc; }
+.pma-gray-frame .pma-search-label { fill: #9af9cc; }
+.pma-gray-frame .pma-origin-mark { stroke: #1556bb; }
+.pma-gray-frame .pma-origin-mark circle { fill: #dceaff; }
 .pma-part { fill: none; stroke: var(--ink); stroke-width: 2; }
 .pma-part-edge { fill: var(--surface); }
 .pma-part-inset { opacity: .37; }
@@ -87,6 +93,7 @@
 .pma-decision p { color: inherit; font-size: 12px; }
 .pma-values { margin-top: 6px; }
 .pma-values dt { color: var(--muted); }
+.pma-result .button { margin-top: 8px; }
 
 @media (max-width: 560px) {
   .pmalign-practice { padding: 11px; }
