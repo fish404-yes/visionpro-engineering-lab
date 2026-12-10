@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -68,6 +68,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '沿用卡尺配方提取本轮坐标，回放空结果、工具禁用和旧帧，检查下游何时接收结果。',
     minutes: 40,
     topics: ['本轮结果', '异常分支', '请求号'],
+  },
+  '05': {
+    summary: '训练有辨识度的模板，设置原点和搜索窗口，并用 GetPose 读取当前坐标与角度。',
+    minutes: 45,
+    topics: ['训练与原点', '搜索与分数', 'GetPose'],
   },
 };
 

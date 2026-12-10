@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CodeViewer } from '../components/CodeViewer';
 import { CaliperReplay } from '../components/CaliperReplay';
+import { PmAlignPractice } from '../components/PmAlignPractice';
 import { TechText } from '../components/Format';
 import { Quiz } from '../components/Quiz';
 import { SourceList } from '../components/SourceList';
@@ -78,6 +79,7 @@ function Lesson({ id }: { id: PublishedId }) {
               <ul>{lesson.exercise.checks.map((item) => <li key={item}>{item}</li>)}</ul>
             </div></div>
             {lesson.exercise.simulator === 'caliper-replay' && <CaliperReplay />}
+            {lesson.exercise.simulator === 'pmalign-practice' && <PmAlignPractice />}
           </section>
           <section id="quiz" className="lesson-section" tabIndex={-1}><h2>课后测试</h2><Quiz id={id} questions={lesson.quiz} /></section>
           <section id="lesson-sources" className="lesson-section" tabIndex={-1}><h2>官方引用</h2><SourceList ids={lesson.sources} /></section>

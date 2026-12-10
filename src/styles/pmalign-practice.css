@@ -1,0 +1,96 @@
+.pmalign-practice {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pma-intro h3 { margin: 0 0 4px; }
+.pma-intro p { color: var(--muted); font-size: 13px; }
+.pma-workspace, .pma-review-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.pma-pane, .pma-review {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+.pma-workspace .pma-pane { align-self: stretch; }
+.pma-pane-head, .pma-review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--line);
+}
+.pma-pane-head h4, .pma-review-head h4 { margin: 0; font-size: 14px; }
+.pma-pane-head h4 svg { margin-right: 4px; color: var(--blue); }
+.pma-pane-head code { color: var(--muted); font: 11px var(--mono); }
+.pma-frame { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.pma-frame-bg { fill: var(--subtle); }
+.pma-grid-line, .pma-frame-cross { fill: none; stroke: var(--line-strong); stroke-width: .8; }
+.pma-grid-point { fill: var(--line-strong); }
+.pma-frame-cross { opacity: .6; stroke-dasharray: 5 5; }
+.pma-image-axes { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.pma-frame text { fill: var(--muted); font: 14px var(--mono); }
+.pma-train-border { fill: var(--blue-bg); fill-opacity: .78; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 5 4; }
+.pma-search-border { fill: var(--good-bg); fill-opacity: .7; stroke: var(--good); stroke-width: 2; stroke-dasharray: 6 5; }
+.pma-frame .pma-train-label { fill: var(--blue-strong); }
+.pma-frame .pma-search-label { fill: var(--good); }
+.pma-part { fill: none; stroke: var(--ink); stroke-width: 2; }
+.pma-part-edge { fill: var(--surface); }
+.pma-part-inset { opacity: .37; }
+.pma-part.faint { opacity: .46; stroke-dasharray: 4 2; }
+.pma-hole { fill: var(--subtle); }
+.pma-origin-mark { stroke: var(--blue); stroke-width: 2; }
+.pma-origin-mark circle { fill: var(--blue-bg); }
+.pma-controls { display: grid; gap: 9px; padding: 10px; }
+.pma-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pma-field { display: grid; align-content: start; gap: 4px; min-width: 0; font-size: 12px; color: var(--body); font-weight: 640; }
+.pma-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.pma-slider > span { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 3px; }
+.pma-slider strong { color: var(--blue-strong); font: 650 12px var(--mono); }
+.pma-slider input { width: 100%; height: 24px; margin: 0; accent-color: var(--button-blue); }
+.pma-train-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pma-train-actions span { font-size: 12px; color: var(--muted); }
+.pma-review-head { flex-wrap: wrap; }
+.pma-space { display: flex; align-items: center; gap: 6px; }
+.pma-space select { width: auto; }
+.pma-review-body { padding: 10px; }
+.pma-scores, .pma-result { min-width: 0; }
+.pma-review .pma-score-rule, .pma-review .pma-no-candidates, .pma-review .pma-space-note { color: var(--muted); font-size: 12px; }
+.pma-review .pma-no-candidates { margin-top: 7px; }
+.pma-candidates { padding: 0; margin: 5px 0; list-style: none; }
+.pma-candidates li, .pma-values > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.pma-candidates strong, .pma-values dd { margin: 0; color: var(--ink); font: 640 12px var(--mono); }
+.pma-decision { padding: 8px 9px; border-radius: 5px; color: var(--warning); background: var(--warning-bg); }
+.pma-decision.accepted { color: var(--good); background: var(--good-bg); }
+.pma-decision p { color: inherit; font-size: 12px; }
+.pma-values { margin-top: 6px; }
+.pma-values dt { color: var(--muted); }
+
+@media (max-width: 560px) {
+  .pmalign-practice { padding: 11px; }
+  .pma-workspace, .pma-review-body { grid-template-columns: minmax(0, 1fr); }
+  .pma-frame text { font-size: 19px; }
+  .pma-slider input { height: 30px; }
+}
