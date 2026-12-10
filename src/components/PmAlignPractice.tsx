@@ -6,7 +6,6 @@ import {
   trainPattern, trainRegions,
 } from '../domain/pmalign-practice';
 import { SearchFrame, TrainingFrame } from './PmAlignFrames';
-import '../styles/pmalign-practice.css';
 
 const statusText = {
   untrained: ['等待训练', '选好训练区域后，点「训练模板」。'],

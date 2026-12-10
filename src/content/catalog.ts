@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -73,6 +73,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '训练有辨识度的模板，设置原点和搜索窗口，并用 GetPose 读取当前坐标与角度。',
     minutes: 45,
     topics: ['训练与原点', '搜索与分数', 'GetPose'],
+  },
+  '06': {
+    summary: '接续 GetPose 建立产品坐标系，让 ROI 跟随工件，并在产品坐标和图像像素之间双向转换。',
+    minutes: 45,
+    topics: ['Fixture', 'ROI 跟随', '双向坐标转换'],
   },
 };
 

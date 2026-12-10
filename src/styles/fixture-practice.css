@@ -1,0 +1,75 @@
+.fixture-practice {
+  display: grid;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.fixture-practice > header p { color: var(--muted); font-size: 13px; }
+.fixture-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.fixture-presets .button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-bg); color: var(--blue-strong); }
+.fixture-workbench { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(211px, 1fr); gap: 10px; }
+.fixture-pane { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.fixture-pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--line);
+}
+.fixture-pane-head h4 { margin: 0; font-size: 14px; }
+.fixture-pane-head svg { color: var(--blue); margin-right: 4px; }
+.fixture-pane-head code { font: 11px var(--mono); color: var(--muted); }
+.fixture-drawing { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.fixture-drawing text { fill: var(--muted); stroke: none; font: 15px var(--mono); }
+.fixture-image { fill: var(--subtle); }
+.fixture-grid-line { fill: none; stroke: var(--line-strong); stroke-width: .8; }
+.fixture-grid-dot { fill: var(--line-strong); }
+.fixture-image-axes { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.fixture-roi-fixed { fill: none; stroke: var(--warning); stroke-width: 2.2; stroke-dasharray: 6 4; }
+.fixture-roi-follow { fill: var(--blue-bg); fill-opacity: .45; stroke: var(--blue); stroke-width: 2.1; }
+.fixture-product-axes { stroke: var(--blue); stroke-width: 2; fill: none; }
+.fixture-product-axes text { fill: var(--blue-strong); }
+.fixture-product-axes circle { fill: var(--surface); }
+.fixture-hole-dot { fill: var(--ink); }
+.fixture-probe-mark { fill: none; stroke: var(--good); stroke-width: 2; }
+.fixture-legend { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; padding: 8px 10px; color: var(--muted); font-size: 12px; }
+.fixture-legend span { display: flex; align-items: center; gap: 5px; }
+.fixture-legend i { display: inline-block; width: 15px; height: 8px; }
+.fixed-swatch { border: 1.5px dashed var(--warning); }
+.follow-swatch { border: 1.5px solid var(--blue); background: var(--blue-bg); }
+.fixture-legend .target-swatch { width: 7px; height: 7px; background: var(--ink); border-radius: 50%; }
+.fixture-legend .probe-swatch { width: 9px; height: 9px; border: 2px solid var(--good); border-radius: 50%; }
+.fixture-motion { padding: 10px; }
+.fixture-range, .fixture-field { display: grid; min-width: 0; gap: 3px; color: var(--body); font-size: 12px; font-weight: 650; }
+.fixture-range + .fixture-range { margin-top: 4px; }
+.fixture-range span { display: flex; align-items: baseline; justify-content: space-between; }
+.fixture-range strong { color: var(--blue-strong); font: 650 12px var(--mono); }
+.fixture-range input { width: 100%; height: 23px; margin: 0; accent-color: var(--button-blue); }
+.fixture-checkbox { display: flex; align-items: center; gap: 6px; min-height: 34px; color: var(--body); font-size: 13px; }
+.fixture-checkbox input { margin: 0; accent-color: var(--button-blue); }
+.fixture-coordinate-list div { display: flex; justify-content: space-between; align-items: baseline; gap: 5px; padding: 4px 0; border-top: 1px solid var(--line); }
+.fixture-coordinate-list dt { color: var(--muted); font-size: 12px; }
+.fixture-coordinate-list dd { margin: 0; color: var(--ink); font: 650 12px var(--mono); }
+.fixture-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.fixture-result { padding: 8px 10px; background: var(--subtle); color: var(--body); border-radius: 5px; }
+.fixture-result.available { background: var(--good-bg); color: var(--good); }
+.fixture-result.unavailable { background: var(--warning-bg); color: var(--warning); }
+.fixture-result p { color: inherit; font-size: 12px; }
+.fixture-convert { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, .5fr) minmax(0, .5fr) minmax(128px, .77fr); align-items: start; gap: 8px; padding: 10px; }
+.fixture-field input, .fixture-field select { width: 100%; min-width: 0; min-height: 36px; padding: 4px 6px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--surface); color: var(--ink); font: inherit; }
+.fixture-readout { display: grid; align-content: start; gap: 5px; padding: 6px 8px; border-radius: 5px; background: var(--blue-bg); color: var(--blue-strong); min-height: 54px; font-size: 12px; }
+.fixture-readout strong { font: 650 13px var(--mono); overflow-wrap: anywhere; }
+.fixture-readout small { font-size: 11px; }
+@media (max-width: 640px) {
+  .fixture-practice { padding: 11px; }
+  .fixture-workbench { grid-template-columns: minmax(0, 1fr); }
+  .fixture-convert { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fixture-convert .fixture-field:first-child, .fixture-readout { grid-column: span 2; }
+  .fixture-drawing text { font-size: 18px; }
+  .fixture-range input { height: 30px; }
+}

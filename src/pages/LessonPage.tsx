@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { CodeViewer } from '../components/CodeViewer';
 import { CaliperReplay } from '../components/CaliperReplay';
 import { PmAlignPractice } from '../components/PmAlignPractice';
+import { FixturePractice } from '../components/FixturePractice';
 import { TechText } from '../components/Format';
 import { Quiz } from '../components/Quiz';
 import { SourceList } from '../components/SourceList';
@@ -80,6 +81,7 @@ function Lesson({ id }: { id: PublishedId }) {
             </div></div>
             {lesson.exercise.simulator === 'caliper-replay' && <CaliperReplay />}
             {lesson.exercise.simulator === 'pmalign-practice' && <PmAlignPractice />}
+            {lesson.exercise.simulator === 'fixture-practice' && <FixturePractice />}
           </section>
           <section id="quiz" className="lesson-section" tabIndex={-1}><h2>课后测试</h2><Quiz id={id} questions={lesson.quiz} /></section>
           <section id="lesson-sources" className="lesson-section" tabIndex={-1}><h2>官方引用</h2><SourceList ids={lesson.sources} /></section>

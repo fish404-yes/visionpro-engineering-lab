@@ -4,6 +4,7 @@ import {
   type evaluateMatch, insideSearch,
 } from '../domain/pmalign-practice';
 import type { Pose } from '../domain/pick';
+import '../styles/pmalign-practice.css';
 
 function Frame({ label, children }: { label: string; children: ReactNode }) {
   const grid = useId();
@@ -25,7 +26,7 @@ function Frame({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function PartOutline({ part, origin, faint, decoy }: { part: Pose; origin?: PatternOrigin; faint?: boolean; decoy?: boolean }) {
+export function PartOutline({ part, origin, faint, decoy }: { part: Pose; origin?: PatternOrigin; faint?: boolean; decoy?: boolean }) {
   const offset = origin ? patternOrigins[origin].offset : undefined;
   return (
     <g className={faint ? 'pma-part faint' : 'pma-part'} transform={`translate(${part.x} ${part.y}) rotate(${part.angle})`}>

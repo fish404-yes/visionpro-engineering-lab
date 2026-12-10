@@ -7,6 +7,7 @@ const views: Record<PublishedId, { input: string; tool: string; output: string; 
   '03': { input: 'GRAY IMAGE', tool: 'Caliper', output: 'CANDIDATE COUNT', center: 'Results', name: '卡尺按本轮输入与参数运行，从 Results 读取候选数量' },
   '04': { input: 'CURRENT FRAME', tool: 'Read Results', output: 'RESULT GATE', center: 'Request ID', name: '验证本轮采集号，运行卡尺并提取坐标，按请求号验收输出' },
   '05': { input: 'SEARCH IMAGE', tool: 'PMAlign', output: 'PATTERN POSE', center: 'X/Y/Angle', name: 'PMAlign 在运行图搜索模板并返回原点位置与角度' },
+  '06': { input: 'MATCHED POSE', tool: 'Fixture', output: 'PRODUCT SPACE', center: 'Product', name: '将 PMAlign 位姿挂接为产品空间，驱动检测 ROI 跟随工件' },
 };
 
 export function Blueprint({ lesson }: { lesson: PublishedId }) {
