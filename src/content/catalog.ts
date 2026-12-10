@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06', '07'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -83,6 +83,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '用同一帧的产品 ROI 测一处孔边，读懂灰度剖面、扫描方向和边缘坐标，并区分卡尺、找线和找圆。',
     minutes: 45,
     topics: ['Caliper', '找线与找圆', '同帧测量'],
+  },
+  '08': {
+    summary: '区分像素、根空间、标定与 Product，在同帧跟随 ROI 内找到边缘，并用 GetTransform 输出毫米坐标。',
+    minutes: 45,
+    topics: ['Calibration', '坐标空间树', '毫米输出'],
   },
 };
 

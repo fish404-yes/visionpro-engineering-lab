@@ -26,12 +26,13 @@ export interface Question {
 export interface LessonContent {
   objectives: string[];
   principle: { title: string; text: string }[];
+  formula?: string;
   diagram: { title: string; steps: DiagramStep[] };
   setup: { title: string; text: string }[];
   snippet: CodeExample;
   extraSnippets?: CodeExample[];
   pitfalls: { title: string; text: string }[];
-  exercise: { task: string; checks: string[]; simulator?: 'caliper-replay' | 'pmalign-practice' | 'fixture-practice' | 'inspection-station' };
+  exercise: { task: string; checks: string[]; simulator?: 'caliper-replay' | 'pmalign-practice' | 'fixture-practice' | 'inspection-station' | 'calibration-station' };
   quiz: Question[];
   sources: SourceId[];
 }

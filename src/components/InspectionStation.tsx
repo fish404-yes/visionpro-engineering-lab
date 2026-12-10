@@ -9,8 +9,10 @@ import { captureStationFrame, setStationFault, setStationStep, useStation } from
 import { matchImage, patternOrigins } from '../domain/pmalign-practice';
 import { makeGrayImage } from '../domain/practice-image';
 import type { Point } from '../domain/pick';
+import { CalibrationReadout } from './CalibrationReadout';
 import { GrayCanvas } from './GrayCanvas';
 import '../styles/inspection-station.css';
+import '../styles/calibration-practice.css';
 
 const samples = Object.keys(reportSamples) as StationSample[];
 export const sampleDownload = import.meta.env.BASE_URL + 'visionpro/fixture-caliper-samples.zip';
@@ -80,7 +82,7 @@ function GrayProfile({ profile, edge }: {
   );
 }
 
-export function InspectionStation({ mode }: { mode: 'fixture' | 'caliper' }) {
+export function InspectionStation({ mode }: { mode: 'fixture' | 'caliper' | 'calibration' }) {
   const { current, previous, fault, step } = useStation();
   const frame = useMemo(() => makeStationFrame(current), [current]);
   const prior = useMemo(() => previous ? makeStationFrame(previous).pose : null, [previous]);
@@ -91,7 +93,7 @@ export function InspectionStation({ mode }: { mode: 'fixture' | 'caliper' }) {
   const result = useMemo(() => step === 'caliper' && check.reason === null ? measureEdge(pixels, check) : null, [step, check, pixels]);
   const edge = result?.edge;
   const incoming = check.incoming;
-  const title = mode === 'fixture' ? 'Fixture 同帧排故' : '同帧卡尺检测';
+  const title = mode === 'fixture' ? 'Fixture 同帧排故' : mode === 'caliper' ? '同帧卡尺检测' : '同帧标定测量';
   const titleId = useId();
 
   return (
@@ -115,7 +117,7 @@ export function InspectionStation({ mode }: { mode: 'fixture' | 'caliper' }) {
         </label>
       </div>
       <div className="inspection-grid">
-        <FrameView pixels={pixels} check={check} edge={mode === 'caliper' ? edge?.pixel : undefined} ran={ran} />
+        <FrameView pixels={pixels} check={check} edge={mode === 'fixture' ? undefined : edge?.pixel} ran={ran} />
         <div className="inspection-pane inspection-readout">
           <h4>本帧数据与坐标</h4>
           <dl>
@@ -142,11 +144,14 @@ export function InspectionStation({ mode }: { mode: 'fixture' | 'caliper' }) {
         {mode === 'fixture' && ready && (
           <Link className="button button-primary button-small" to="/lessons/07?bench=1">带本帧进入第 07 课 <ArrowRight size={16} /></Link>
         )}
-        {mode === 'caliper' && (
+        {mode !== 'fixture' && (
           <button type="button" className="button button-primary button-small" disabled={!ready}
             onClick={() => setStationStep('caliper')}>运行卡尺</button>
         )}
         {mode === 'caliper' && <a className="text-link" href={sampleDownload} download><Download size={15} /> 下载 SDK 复验包</a>}
+        {mode === 'caliper' && edge && (
+          <Link className="button button-small" to="/lessons/08?bench=1">带本帧边缘进入第 08 课 <ArrowRight size={16} /></Link>
+        )}
       </div>
       {mode === 'caliper' && (
         <section className="inspection-measure" aria-label="本帧卡尺输出">
@@ -166,6 +171,9 @@ export function InspectionStation({ mode }: { mode: 'fixture' | 'caliper' }) {
           ) : <p aria-live="polite">等待本帧卡尺结果。ResultValid = false。</p>}
         </section>
       )}
+      {mode === 'calibration' && <CalibrationReadout point={edge?.product}
+        pixelPose={check.reason === null ? check.pixelPose : undefined}
+        usesCalibratedParent={frame.inputSpace === 'CalibDemo'} request={frame.id} />}
     </section>
   );
 }
