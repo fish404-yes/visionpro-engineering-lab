@@ -5,6 +5,7 @@ const views: Record<PublishedId, { input: string; tool: string; output: string; 
   '01': { input: 'INPUT IMAGE', tool: 'ImageConvert', output: 'OUTPUT IMAGE', center: '', name: '图像端子、图像转换工具与输出端子' },
   '02': { input: 'TOOLBLOCK HOST', tool: 'GroupRun', output: 'OBJECT STATUS', center: 'ToolReady', name: '宿主进入 GroupRun，检查配方工具对象并回报 ToolReady' },
   '03': { input: 'GRAY IMAGE', tool: 'Caliper', output: 'CANDIDATE COUNT', center: 'Results', name: '卡尺按本轮输入与参数运行，从 Results 读取候选数量' },
+  '04': { input: 'CURRENT FRAME', tool: 'Read Results', output: 'RESULT GATE', center: 'Request ID', name: '验证本轮采集号，运行卡尺并提取坐标，按请求号验收输出' },
 };
 
 export function Blueprint({ lesson }: { lesson: PublishedId }) {

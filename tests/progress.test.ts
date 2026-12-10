@@ -18,9 +18,23 @@ const second: Progress = {
   labChecks: ['stale', 'nominal'],
 };
 
-test('exposes all 22 lessons while making only 01–03 available', () => {
+test('exposes all 22 lessons with 01–04 available', () => {
   assert.deepEqual(allLessons.map(({ id }) => id), Array.from({ length: 22 }, (_, index) => String(index + 1).padStart(2, '0')));
-  assert.deepEqual(publishedIds, ['01', '02', '03']);
+  assert.deepEqual(publishedIds, ['01', '02', '03', '04']);
+});
+
+test('merges lesson 04 into first-release learning records', () => {
+  const firstRelease = parseProgress(JSON.stringify(first));
+  const newLesson = parseProgress(JSON.stringify({
+    ...emptyProgress,
+    lastLesson: { id: '04', at: newDate },
+    lessons: { '04': { completedAt: newDate, quiz: { correct: 4, total: 4, at: newDate } } },
+  }));
+  const combined = mergeProgress(firstRelease, newLesson);
+  assert.deepEqual(combined.lessons['01'], first.lessons['01']);
+  assert.equal(combined.lessons['04']?.quiz?.correct, 4);
+  assert.equal(combined.lastLesson?.id, '04');
+  assert.deepEqual(combined.labChecks, first.labChecks);
 });
 
 test('exports learning progress that parses back into the same values', () => {

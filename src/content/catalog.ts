@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03'] as const;
+export const publishedIds = ['01', '02', '03', '04'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -63,6 +63,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '用卡尺串起参数校验、RunTool 和 Results，处理禁用、空结果与低对比度。',
     minutes: 40,
     topics: ['RunParams', 'RunTool', '结果校验'],
+  },
+  '04': {
+    summary: '沿用卡尺配方提取本轮坐标，回放空结果、工具禁用和旧帧，检查下游何时接收结果。',
+    minutes: 40,
+    topics: ['本轮结果', '异常分支', '请求号'],
   },
 };
 

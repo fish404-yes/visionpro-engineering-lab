@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Check, ClipboardCheck, Clock, Crosshair } from '
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CodeViewer } from '../components/CodeViewer';
+import { CaliperReplay } from '../components/CaliperReplay';
 import { TechText } from '../components/Format';
 import { Quiz } from '../components/Quiz';
 import { SourceList } from '../components/SourceList';
@@ -57,7 +58,13 @@ function Lesson({ id }: { id: PublishedId }) {
               <li key={title}><div><h3>{title}</h3><p><TechText text={text} /></p></div></li>
             ))}</ol>
           </section>
-          <section id="code" className="lesson-section" tabIndex={-1}><h2>C# 代码案例</h2><CodeViewer example={lesson.snippet} /></section>
+          <section id="code" className="lesson-section" tabIndex={-1}>
+            <h2>C# 代码案例</h2>
+            <div className="lesson-code-stack">
+              <CodeViewer example={lesson.snippet} />
+              {lesson.extraSnippets?.map((snippet) => <CodeViewer key={snippet.title} example={snippet} />)}
+            </div>
+          </section>
           <section id="pitfalls" className="lesson-section" tabIndex={-1}>
             <h2>常见错误</h2>
             <dl className="pitfall-list">{lesson.pitfalls.map(({ title, text }) => (
@@ -70,6 +77,7 @@ function Lesson({ id }: { id: PublishedId }) {
               <p>{lesson.exercise.task}</p>
               <ul>{lesson.exercise.checks.map((item) => <li key={item}>{item}</li>)}</ul>
             </div></div>
+            {lesson.exercise.simulator === 'caliper-replay' && <CaliperReplay />}
           </section>
           <section id="quiz" className="lesson-section" tabIndex={-1}><h2>课后测试</h2><Quiz id={id} questions={lesson.quiz} /></section>
           <section id="lesson-sources" className="lesson-section" tabIndex={-1}><h2>官方引用</h2><SourceList ids={lesson.sources} /></section>

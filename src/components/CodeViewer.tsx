@@ -20,7 +20,7 @@ export function CodeViewer({ example }: { example: CodeExample }) {
   }
 
   return (
-    <div>
+    <div role="region" aria-label={example.title}>
       <p className="code-scope"><Code2 size={16} aria-hidden="true" /> <strong>{example.category}</strong> · {example.setup}</p>
       <div className="code-frame">
         <div className="code-top">

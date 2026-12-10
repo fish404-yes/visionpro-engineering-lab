@@ -3,9 +3,11 @@ import type { LessonContent } from './types';
 import { lesson01 } from './lesson-01';
 import { lesson02 } from './lesson-02';
 import { lesson03 } from './lesson-03';
+import { lesson04 } from './lesson-04';
 
 export const lessons: Record<PublishedId, LessonContent> = {
   '01': lesson01,
   '02': lesson02,
   '03': lesson03,
+  '04': lesson04,
 };

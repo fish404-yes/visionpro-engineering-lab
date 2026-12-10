@@ -29,8 +29,9 @@ export interface LessonContent {
   diagram: { title: string; steps: DiagramStep[] };
   setup: { title: string; text: string }[];
   snippet: CodeExample;
+  extraSnippets?: CodeExample[];
   pitfalls: { title: string; text: string }[];
-  exercise: { task: string; checks: string[] };
+  exercise: { task: string; checks: string[]; simulator?: 'caliper-replay' };
   quiz: Question[];
   sources: SourceId[];
 }

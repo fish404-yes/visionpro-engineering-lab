@@ -1,0 +1,45 @@
+.caliper-replay {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.replay-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.replay-head p { color: var(--muted); font-size: 12px; }
+.replay-head .button { flex-shrink: 0; }
+.replay-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.replay-controls .button[aria-pressed="true"] {
+  background: var(--blue-bg);
+  color: var(--blue-strong);
+  border-color: var(--blue);
+}
+.replay-ids, .replay-slots { display: grid; gap: 8px; min-width: 0; }
+.replay-ids { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.replay-ids > div, .replay-slot { padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--subtle); }
+.replay-ids dt, .replay-slot dt, .replay-run-state { color: var(--muted); font-size: 12px; }
+.replay-ids dt code { display: block; overflow-wrap: anywhere; font: 11px var(--mono); margin-top: 3px; }
+.replay-ids dd { color: var(--blue-strong); font: 650 18px var(--mono); }
+.replay-ids .replay-mismatch { color: var(--warning); }
+.replay-ids dd, .replay-slot dd { margin: 4px 0 0; line-height: 1.45; }
+.replay-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.replay-slot h4 { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.replay-slot .replay-run-state { min-height: 1.8em; margin-bottom: 6px; color: var(--muted); }
+.replay-slot dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; padding-block: 5px; border-top: 1px solid var(--line); }
+.replay-slot dt { overflow-wrap: anywhere; }
+.replay-slot dd { flex-shrink: 0; font: 625 12px var(--mono); }
+.replay-outcome { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 6px; }
+.replay-outcome.allowed { color: var(--good); background: var(--good-bg); }
+.replay-outcome.blocked { color: var(--warning); background: var(--warning-bg); }
+.replay-outcome p { margin-top: 3px; color: inherit; font-size: 13px; }
+.replay-outcome p code { color: inherit; background: transparent; font-weight: 700; padding: 0; }
+
+@media (max-width: 520px) {
+  .caliper-replay { padding: 12px; gap: 11px; }
+  .replay-slots { grid-template-columns: minmax(0, 1fr); }
+  .replay-head { flex-wrap: wrap; }
+  .replay-controls .button { min-height: 39px; }
+  .replay-ids > div { padding: 7px; }
+}
