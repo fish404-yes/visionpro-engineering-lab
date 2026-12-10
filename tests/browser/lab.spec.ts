@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { sourceIds } from '../../src/content/sources.ts';
 
 const mount = '/visionpro-engineering-lab/';
 const url = (path = '/') => mount + '#' + path;
@@ -25,8 +26,9 @@ test('navigates the published workbench, all lessons, planned status and officia
   await page.reload();
   await expect(page.getByRole('heading', { name: '工具参数读取、修改与执行' })).toBeVisible();
   await openNav(page, '官方资料', info.project.name === 'mobile');
+  await expect(page.getByRole('heading', { name: '官方资料', exact: true })).toBeVisible();
   const links = page.getByRole('main').locator('.source-list a');
-  expect(await links.count()).toBeGreaterThanOrEqual(16);
+  await expect(links).toHaveCount(sourceIds.length);
   for (const link of await links.all()) await expect(link).toHaveAttribute('href', /^https:\/\/docs\.cognex\.com\//);
   expect(errors).toEqual([]);
 });
