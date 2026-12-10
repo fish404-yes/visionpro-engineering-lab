@@ -1,0 +1,93 @@
+import type { LessonContent } from './types';
+
+export const lesson02: LessonContent = {
+  objectives: [
+    '读懂原生 ToolBlock Advanced Script 的宿主初始化与每轮执行入口。',
+    '按已配置的实例名找到工具，区分名称不存在和类型不匹配。',
+    '说清 GroupRun 的 bool 返回值、运行状态和业务端子分别表达什么。',
+  ],
+  principle: [
+    { title: '配方里已有工具实例', text: 'QuickBuild 中配置过 ROI、极性和参数的卡尺才是这条流程里的对象。[[Tools["CogCaliperTool1"]]] 取的是这个实例的引用。用 [[new CogCaliperTool()]] 会创建另一个工具，它没有继承现场调过的参数。' },
+    { title: 'Initialize 记住宿主，GroupRun 处理当前轮', text: '在 [[Initialize]] 先执行基类初始化，再保留 [[CogToolBlock]] 引用。每次块运行会进入 [[GroupRun]]，这里才读取本轮输入、决定调度，并写结果。新帧输入与上轮结果都属于每轮数据。' },
+    { title: '调度、运行状态和业务结论', text: '[[return true]] 将执行交给 VisionPro 默认流程。[[return false]] 结束脚本接管的一轮，避免默认流程重跑。[[ref result]] 与 [[ref message]] 用来反馈块状态与原因。示例的 ToolReady 只描述对象有效，不表示测量完成。' },
+    { title: '原生环境与二次封装', text: '在原生 QuickBuild 对照脚本编辑器生成的模板和 SDK 版本。使用公司封装软件时，先取得供应商的脚本模板、对象清单、端子类型和运行时机，再对应这些概念。此课代码面向原生 ToolBlock。' },
+  ],
+  diagram: {
+    title: '宿主与脚本的调用关系',
+    steps: [
+      { title: '创建脚本', detail: 'Initialize(host)', description: 'VisionPro 把托管这个脚本的 CogToolGroup 传入。示例只挂在 CogToolBlock 上，先调用 base.Initialize(host)，再保存宿主引用。' },
+      { title: '一轮执行', detail: 'GroupRun(…)', description: '每轮由宿主进入。图像等动态数据应在这一阶段处理，避免把初始化时的值当作每一轮的输入。' },
+      { title: '取配方对象', detail: 'Tools[name] as …', description: 'Contains 检查集合键，索引器取同一个配方实例。as 检查类型。缺名、类型错误或被禁用时退出，并用 result/message 说明失败。' },
+      { title: '决定调度', detail: 'return true / false', description: 'true 允许 VisionPro 走默认调度，false 结束脚本控制的一轮。它表达脚本与宿主如何分工。' },
+    ],
+  },
+  setup: [
+    { title: '配置现有工具', text: '建一份教学 ToolBlock，添加卡尺，保持实例名 [[CogCaliperTool1]]，设置有效测量区域。创建 [[InputImage]]（ICogImage）到工具输入的连线，提供 8 位灰度图。' },
+    { title: '增加布尔输出', text: '创建名为 [[ToolReady]]、类型为 System.Boolean 的输出。保持此端子只有脚本写入。' },
+    { title: '在原生编辑器生成高级脚本', text: '从 Create/Edit Script 选 C# Advanced，把字段、Initialize、FindCaliper 与 GroupRun 放进版本对应的模板。保留编辑器生成的其他记录钩子及程序集引用。' },
+    { title: '验证正常与异常名称', text: '用有效的输入图和 ROI 演练默认工具顺序，再临时改工具实例名或禁用工具，观察 ToolReady 和块状态的变化。完成后恢复配置。' },
+  ],
+  snippet: {
+    title: 'CogToolBlockAdvancedScript.cs',
+    category: '原生 VisionPro · 高级脚本',
+    setup: '按 VisionPro 9.20 官方签名核对。将示例成员合入目标版本生成的模板。示例未在 VisionPro SDK 中编译或运行。',
+    lines: [
+      ['using Cognex.VisionPro;', '包含运行状态等公共类型。'],
+      ['using Cognex.VisionPro.Caliper;', '引入 CogCaliperTool。'],
+      ['using Cognex.VisionPro.ToolBlock;', '引入脚本基类和宿主块类型。'],
+      ['using Cognex.VisionPro.ToolGroup;', 'Initialize 传入的形参是 CogToolGroup。'],
+      ['public class CogToolBlockAdvancedScript : CogToolBlockAdvancedScriptBase', '继承原生高级脚本基类，使用编辑器生成的类名。'],
+      ['{', '开始类定义。'],
+      ['    private CogToolBlock block;', '存放脚本所属块的引用。'],
+      ['    public override void Initialize(CogToolGroup host)', '覆盖初始化方法，由 VisionPro 调用。'],
+      ['    {', '开始初始化。'],
+      ['        base.Initialize(host);', '先让 SDK 基类初始化。'],
+      ['        block = (CogToolBlock)host;', '此示例挂在 ToolBlock 上，所以转换为包含端子的类型。'],
+      ['    }', '完成初始化，保留宿主引用。'],
+      ['    private CogCaliperTool FindCaliper()', '封装以实例名取工具的逻辑，供下节课复用。'],
+      ['    {', '开始查找。'],
+      ['        const string name = "CogCaliperTool1";', '这里填写配方里的实例名。'],
+      ['        if (!block.Tools.Contains(name)) return null;', '先查集合中是否有这个键。'],
+      ['        return block.Tools[name] as CogCaliperTool;', '拿到原对象，类型不匹配时返回 null。'],
+      ['    }', '结束查找方法。'],
+      ['    public override bool GroupRun(ref string message, ref CogToolResultConstants result)', '覆盖每轮执行入口，两个 ref 参数把块状态与消息传回宿主。'],
+      ['    {', '开始一轮。'],
+      ['        block.Outputs["ToolReady"].Value = false;', '先清本轮的对象就绪标志。'],
+      ['        CogCaliperTool caliper = FindCaliper();', '按名称和类型取配方中已配置的卡尺。'],
+      ['        if (caliper == null || block.DisabledTools.Contains(caliper))', '缺少可用对象时终止本轮，不让默认顺序掩盖配置错误。'],
+      ['        {', '进入配置错误分支。'],
+      ['            result = CogToolResultConstants.Error;', '把本轮块状态设置为 Error。'],
+      ['            message = "CALIPER_NOT_READY";', '写入供调试与日志识别的简短原因。'],
+      ['            return false;', '阻止默认运行阶段继续。'],
+      ['        }', '结束失败分支。'],
+      ['        block.Outputs["ToolReady"].Value = true;', '仅表示有已启用且类型匹配的卡尺。'],
+      ['        return true;', '让宿主按配方顺序执行。后续判断测量结果仍要查看状态和 Results。'],
+      ['    }', '结束本轮方法。'],
+      ['}', '结束类定义。'],
+    ],
+    flow: ['宿主提供 CogToolGroup → Initialize 保存块引用', '本轮 GroupRun → 查 Tools 集合 → 判断类型与启用状态', '对象可用 → 写 ToolReady → 交给默认调度；失败 → Error + 原因'],
+    errors: [
+      '显示标题或中文注释和实例名可能不同，从工具集合中核对 CogCaliperTool1。',
+      'GroupRun 由宿主调用。脚本里再次调用宿主块 Run 会造成重入，单个子工具调度在下一课使用 RunTool。',
+    ],
+  },
+  pitfalls: [
+    { title: '脚本参数改了，界面里的工具没变', text: '先检查是否 new 了另一个工具，把修改应用到 Tools 集合中实际运行的实例。' },
+    { title: 'ToolReady 是 true，最终测量仍失败', text: '它只覆盖对象检查。调试测量还需核对输入图、标定空间、ROI 和子工具运行结果。' },
+    { title: '把 GroupRun 返回值送 PLC 当 OK 位', text: '该值服务于宿主调度。用独立业务输出与当前任务号表达检测结果。' },
+  ],
+  exercise: {
+    task: '把工具名称故意写错，再恢复正确名并把工具暂时禁用。分别记录块状态、ToolReady 和工具实际执行情况。',
+    checks: [
+      '分别指出初始化阶段、查找阶段与工具运行阶段的日志位置。',
+      '错名或禁用时 ToolReady 为 false，块输出错误原因。',
+      '恢复时说明 ToolReady 何时变为 true，以及默认工具调度是由哪一行打开。'
+    ],
+  },
+  quiz: [
+    { prompt: '要修改配方中已教好 ROI 的卡尺，应该用哪个对象？', choices: ['从当前 ToolBlock.Tools 按实例名取得的对象', '任意 new 出来的同类型卡尺', '从上个作业缓存的旧工具'], answer: 0, explanation: '工具参数属于实例。ToolBlock 会运行当前配方中的对象。' },
+    { prompt: '原生高级脚本的 GroupRun 返回 true，意味着什么？', choices: ['输出端子已验收', '允许 VisionPro 进行默认的工具块执行', '视觉判定一定合格'], answer: 1, explanation: '返回值控制默认调度。业务判定与运行状态分别输出。' },
+    { prompt: '切换到公司封装软件的脚本编辑器时，先核对什么？', choices: ['将所有入口函数改成同一个名字', '把原生脚本类直接作为封装入口', '目标软件实际提供的入口模板、对象访问方式和端子契约'], answer: 2, explanation: '封装环境可能改变宿主和调度方式，供应商文档与真实工程模板决定调用接口。' },
+  ],
+  sources: ['quickbuild', 'initialize', 'groupRun', 'tools', 'collection', 'disabled'],
+};

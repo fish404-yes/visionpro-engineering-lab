@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "固定相机单点抓取流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "backend": { "label": "视觉与坐标" },
+        "security": { "label": "校验与拦截" },
+        "messagebus": { "label": "结果交付" }
+      }
+    },
+    "output": ".archify/workflow-single-pick-20261210-174500/single-pick-flow.html"
+  },
+  "lanes": [
+    {
+      "id": "vision",
+      "label": "视觉与坐标"
+    },
+    {
+      "id": "control",
+      "label": "工位控制"
+    },
+    {
+      "id": "exception",
+      "label": "异常处理",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "teach",
+    "locate",
+    "transform",
+    "verify",
+    "publish"
+  ],
+  "nodes": [
+    {
+      "id": "teach",
+      "lane": "vision",
+      "col": 0,
+      "type": "backend",
+      "label": "示教与标定",
+      "sublabel": "原点、偏置及映射版本"
+    },
+    {
+      "id": "locate",
+      "lane": "vision",
+      "col": 1,
+      "type": "backend",
+      "label": "获取本帧姿态",
+      "sublabel": "模板原点、角度、分数"
+    },
+    {
+      "id": "transform",
+      "lane": "vision",
+      "col": 2,
+      "type": "backend",
+      "label": "计算抓取候选",
+      "sublabel": "旋转偏置后映射至 Base"
+    },
+    {
+      "id": "verify",
+      "lane": "control",
+      "col": 3,
+      "type": "security",
+      "label": "验证当前轮",
+      "sublabel": "帧号、分数、限值与握手"
+    },
+    {
+      "id": "publish",
+      "lane": "control",
+      "col": 4,
+      "type": "messagebus",
+      "label": "交付有效候选",
+      "sublabel": "当前请求号与 Base 坐标"
+    },
+    {
+      "id": "stop",
+      "lane": "exception",
+      "col": 3,
+      "type": "security",
+      "label": "拦截输出",
+      "sublabel": "置无效并记录原因"
+    }
+  ],
+  "edges": [
+    {
+      "from": "teach",
+      "to": "locate"
+    },
+    {
+      "from": "locate",
+      "to": "transform"
+    },
+    {
+      "from": "transform",
+      "to": "verify",
+      "variant": "emphasis"
+    },
+    {
+      "from": "verify",
+      "to": "publish",
+      "label": "通过",
+      "variant": "emphasis"
+    },
+    {
+      "from": "verify",
+      "to": "stop",
+      "label": "失败",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "teach"
+    ],
+    "allowedTerminals": [
+      "publish",
+      "stop"
+    ],
+    "requiredPaths": [
+      {
+        "from": "teach",
+        "to": "publish"
+      },
+      {
+        "from": "locate",
+        "to": "stop"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "模板与抓取中心",
+      "items": [
+        "偏置与模板坐标一起旋转。用标定后的 Base 候选进行限值校验。"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "此前成功、当前失败",
+      "items": [
+        "当前无效状态禁止控制端复用旧帧坐标。现场运动还需独立互锁。"
+      ]
+    }
+  ]
+}

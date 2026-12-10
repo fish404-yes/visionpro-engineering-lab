@@ -1,0 +1,45 @@
+# VisionPro Engineering Lab
+
+面向已有机器视觉和设备联调经验的工程师。通过原生 VisionPro 工具、C# 脚本与浏览器工位实验学习数据传递和抓取定位。
+
+[打开学习工作台](https://fish404-yes.github.io/visionpro-engineering-lab/)
+
+## 第一阶段
+
+- 学习工作台、22 课导航、7 个工业项目的目录。
+- 已开放第 01 课 ToolBlock 与数据传递、第 02 课 VP 工具对象与 C# 脚本结构、第 03 课工具参数读取、修改与执行。
+- 单点抓取实验支持修改模板姿态、示教原点、抓取偏置和标定比例，观察像素坐标、Base 候选及各项拦截原因。
+- 学习记录保存在当前浏览器。可用 JSON 在设备间合并进度。测验与上次学习位置按较新的时间保留，已完成课程与实验验证项合并。
+- 其余 19 课和其他 6 个项目待开发。
+
+## 在本机运行
+
+需要 Node.js 24 或更高版本。安装依赖后，课程、练习、模拟、公式和学习记录均在浏览器内运行。官方文档链接需要联网。
+
+```bash
+npm ci
+npm run dev
+```
+
+## 验证
+
+```bash
+npm run check
+npx playwright install chromium
+npm run test:e2e
+```
+
+`check` 运行 ESLint、Node 测试、TypeScript 检查及 Vite 构建。端到端测试从站点子路径加载 `dist`，使用桌面 Chromium 与移动浏览器仿真。Windows 可通过环境变量 `LAB_BROWSER_CHANNEL=chrome` 使用已安装的 Chrome。
+
+在资料页可查看 Cognex 官方文档、适用版本和每条引用用于核对的 API。原生示例使用 VisionPro 9.20 文档核对签名，QuickBuild 操作参考 9.21 SR1。SDK 示例需在目标版本及配方中编译、运行。抓取实验使用平面数学模型和模拟工位状态，输出保留在浏览器中。
+
+## 扩展课程
+
+- `src/content/catalog.ts` 维护课程目录和已开放课程摘要。
+- `src/content/lesson-*.ts` 保存独立课程数据。课程正文在 `src/content/lessons.ts` 注册，目录里的预告只需保留课号和标题。
+- `src/content/sources.ts` 维护官方资料、版本与核对点。课程通过引用 ID 选择内容。
+- `src/pages/`、`src/components/` 渲染工作台、课程和实验，`src/styles/` 使用共享主题变量。
+- `src/domain/pick.ts` 和 `src/domain/progress.ts` 保存独立的数学与记录处理。
+- `public/diagrams/` 保存用 Archify 生成的抓取流程图及其 JSON 来源。
+
+GitHub Pages 工作流验证并构建站点，再上传静态产物。Vite 使用相对资源路径，课程使用 Hash 路由，课页链接可以直接打开和刷新。

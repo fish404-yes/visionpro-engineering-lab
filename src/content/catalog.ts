@@ -1,0 +1,72 @@
+export const publishedIds = ['01', '02', '03'] as const;
+export type PublishedId = typeof publishedIds[number];
+
+export const isPublished = (id: string): id is PublishedId =>
+  publishedIds.some((publishedId) => publishedId === id);
+
+interface CourseGroup {
+  id: string;
+  title: string;
+  lessons: { id: string; title: string }[];
+}
+
+export const courseGroups: CourseGroup[] = [
+  { id: 'scripts', title: 'ToolBlock 与脚本', lessons: [
+    { id: '01', title: 'ToolBlock 与数据传递' },
+    { id: '02', title: 'VP 工具对象与 C# 脚本结构' },
+    { id: '03', title: '工具参数读取、修改与执行' },
+    { id: '04', title: '结果提取与异常处理' },
+  ] },
+  { id: 'tools', title: '工具与坐标空间', lessons: [
+    { id: '05', title: 'PMAlign 与模板匹配' },
+    { id: '06', title: 'Fixture 与产品坐标系' },
+    { id: '07', title: '找线、找圆及卡尺' },
+    { id: '08', title: 'Calibration 与坐标空间树' },
+  ] },
+  { id: 'integration', title: '定位与设备联调', lessons: [
+    { id: '09', title: '单点抓取定位' },
+    { id: '10', title: '双 Mark 抓取定位' },
+    { id: '11', title: '角度归一化与旋转补偿' },
+    { id: '12', title: '九点标定与机械手联调' },
+    { id: '13', title: '眼在手上定位' },
+    { id: '14', title: '上下相机对位贴合' },
+    { id: '15', title: '循环检测与动态 ROI' },
+  ] },
+  { id: '3d', title: '3D 视觉与胶路', lessons: [
+    { id: '16', title: '3D 高度图及坐标映射' },
+    { id: '17', title: '3D 基准面拟合' },
+    { id: '18', title: '胶高胶宽测量' },
+    { id: '19', title: '整圈胶路追踪' },
+    { id: '20', title: '四电芯 3D 检测综合实战' },
+  ] },
+  { id: 'acceptance', title: '性能与项目验收', lessons: [
+    { id: '21', title: '异常处理与性能优化' },
+    { id: '22', title: '工业视觉项目验收及故障排查' },
+  ] },
+];
+
+export const allLessons = courseGroups.flatMap(({ lessons }) => lessons);
+export const lessonById = new Map(allLessons.map((lesson) => [lesson.id, lesson]));
+
+export const lessonOverview: Record<PublishedId, { summary: string; minutes: number; topics: string[] }> = {
+  '01': {
+    summary: '看清输入端子、工具参数与输出端子之间的连线，建立上位机与视觉流程的数据契约。',
+    minutes: 25,
+    topics: ['ToolBlock', '端子与类型', '数据绑定'],
+  },
+  '02': {
+    summary: '从 Initialize 到 GroupRun，理解宿主、实例名、类型检查和默认调度。',
+    minutes: 30,
+    topics: ['高级脚本', '对象引用', '执行入口'],
+  },
+  '03': {
+    summary: '用卡尺串起参数校验、RunTool 和 Results，处理禁用、空结果与低对比度。',
+    minutes: 40,
+    topics: ['RunParams', 'RunTool', '结果校验'],
+  },
+};
+
+export const practiceProjects = [
+  '单点抓取定位', '双 Mark 抓取定位', '动态尺寸测量', '九点标定与机械手联调',
+  '上下相机对位贴合', '多产品循环检测', '四电芯 3D 整圈胶高胶宽检测',
+];
