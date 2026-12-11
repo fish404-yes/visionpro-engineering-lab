@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -103,6 +103,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '处理 ±180° 跨界，把双 Mark 相对角用于旋转中心与抓取偏置补偿，再验收 Base 输出。',
     minutes: 45,
     topics: ['角度归一化', '旋转中心', 'TCP 与 Base'],
+  },
+  '12': {
+    summary: '拟合固定相机到机器人 Base 的九点平面标定，用独立验收区分错配、工作平面变化和外推。',
+    minutes: 50,
+    topics: ['九点仿射', '独立点验收', '机械手联调'],
   },
 };
 
