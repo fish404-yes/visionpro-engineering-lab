@@ -15,6 +15,7 @@ const views: Record<PublishedId, { input: string; tool: string; output: string; 
   '11': { input: 'ANGLE DELTA', tool: 'Compensate', output: 'BASE TARGET', center: 'XY / Yaw', name: '归一化角度差并围绕随动中心补偿抓取点' },
   '12': { input: '9 POINT PAIRS', tool: 'Calibrate', output: 'BASE TARGET', center: 'XY / mm', name: '训练仿射变换并用独立点验收后生成 Base 候选' },
   '13': { input: 'CAMERA POINT', tool: 'Hand-Eye', output: 'BASE POINT', center: 'C → E → B', name: '用固定安装外参与曝光位姿从相机换算至 Base' },
+  '14': { input: 'UPPER / LOWER', tool: 'Align', output: 'FLANGE DELTA', center: 'ΔXY / Δθ', name: '统一两路定位到 Base 并求贴合末端补偿' },
 };
 
 export function Blueprint({ lesson }: { lesson: PublishedId }) {

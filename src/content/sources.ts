@@ -123,6 +123,12 @@ export const sources = {
     '移动相机外参的末端到相机方向，以及给定机器人手部位姿后建立 Base 空间的接口。'),
   movingHandEyeConfiguration: sdk('CogHandEyeCalibrationResult.MovingCamera', 'P_Cognex_VisionPro_CalibFix_CogHandEyeCalibrationResult_MovingCamera',
     '区分移动相机和固定相机的标定结果。'),
+  alignment2DGuide: {
+    title: 'Using AlignPlus 2D Hand-Eye Calibration',
+    url: 'https://docs.cognex.com/vpro_0x091600sr1/web/EN/help/html/6d09e8d0-4b3e-4ab5-bff3-dec5785ab1a8.htm',
+    version: 'VisionPro 9.22 SR1',
+    note: '介绍不同相机标定与共同运动坐标 Home2D 的关系。',
+  },
   calibrationSpaceToOutput: sdk('CogCalibSpaceToOutputConstants', 'T_Cognex_VisionPro_CalibFix_CogCalibSpaceToOutputConstants',
     '输出图可以选择标定空间或保留原来的所选空间。'),
   selectedSpaceGuide: sdk('Using Selected Space Names with Calibration and Fixturing', '03ec6494-5de6-4510-b6c4-755fcfc479f3',

@@ -1,0 +1,26 @@
+.bond-workbench { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.bond-workbench > h3, .bond-description { margin: 0; }
+.bond-description { font-size: 13px; }
+.bond-target, .bond-part, .bond-flange, .bond-result-mark, .bond-error {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.3;
+}
+.bond-target { stroke: var(--good); stroke-dasharray: 5 3; }
+.bond-flange { stroke: var(--muted); stroke-dasharray: 4 4; }
+.bond-result-mark { stroke: var(--good); }
+.bond-flange text, .bond-result-mark text { fill: var(--ink); stroke: none; }
+.bond-error { stroke: var(--warning); stroke-dasharray: 4 3; }
+.plot-legend .bond-error-swatch { border: 1px dashed var(--warning); background: var(--warning-bg); }
+.bond-workbench .lab-slider small { color: var(--blue-strong); font: 650 12px/1.5 var(--mono); }
+.bond-option { display: flex; align-items: center; gap: 6px; min-height: 28px; margin-bottom: 4px; font-size: 13px; }
+.bond-option input { accent-color: var(--blue); }
+.bond-readout dl { margin: 0; padding: 3px 12px; }
+.bond-readout dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 8px; padding: 5px 0; }
+.bond-readout dl div + div { border-top: 1px solid var(--line); }
+.bond-readout dt { color: var(--body); font-size: 12px; }
+.bond-readout dd { margin: 0; overflow-wrap: anywhere; font: 650 12px/1.6 var(--mono); }
+.bond-workbench .decision-banner p { color: inherit; }
+@media (max-width: 415px) {
+  .bond-readout > .panel-head { flex-wrap: wrap; }
+}
