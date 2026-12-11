@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -108,6 +108,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '拟合固定相机到机器人 Base 的九点平面标定，用独立验收区分错配、工作平面变化和外推。',
     minutes: 50,
     topics: ['九点仿射', '独立点验收', '机械手联调'],
+  },
+  '13': {
+    summary: '从相机和末端坐标系出发，用曝光时锁存的机器人位姿换算到 Base，并对比实时位姿误用。',
+    minutes: 50,
+    topics: ['眼在手上', '曝光位姿绑定', '三维坐标链'],
   },
 };
 

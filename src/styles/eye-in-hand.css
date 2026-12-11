@@ -1,0 +1,17 @@
+.eye-workbench { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.eye-workbench > h3, .eye-description { margin: 0; }
+.eye-description { font-size: 13px; }
+.eye-exposure, .eye-live, .eye-error, .eye-target { fill: var(--surface); stroke: var(--blue); stroke-width: 2.2; }
+.eye-live { stroke: var(--muted); stroke-dasharray: 5 4; }
+.eye-target { stroke: var(--good); }
+.eye-error { stroke: var(--warning); stroke-dasharray: 5 4; }
+.eye-exposure text, .eye-target text { fill: var(--ink); stroke: none; }
+.plot-legend .eye-error-swatch { border: 1px dashed var(--warning); background: var(--warning-bg); }
+.eye-workbench .lab-slider small { color: var(--blue-strong); font: 650 12px/1.5 var(--mono); }
+.eye-source { margin-top: 9px; }
+.eye-result dl { margin: 0; padding: 3px 12px; }
+.eye-result dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 8px; padding: 5px 0; }
+.eye-result dl div + div { border-top: 1px solid var(--line); }
+.eye-result dt { color: var(--body); font-size: 12px; }
+.eye-result dd { margin: 0; overflow-wrap: anywhere; font: 650 12px/1.6 var(--mono); }
+.eye-workbench .decision-banner p { color: inherit; }

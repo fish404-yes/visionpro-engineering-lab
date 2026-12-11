@@ -12,6 +12,7 @@ import { lesson09 } from './lesson-09';
 import { lesson10 } from './lesson-10';
 import { lesson11 } from './lesson-11';
 import { lesson12 } from './lesson-12';
+import { lesson13 } from './lesson-13';
 
 export const lessons: Record<PublishedId, LessonContent> = {
   '01': lesson01,
@@ -26,4 +27,5 @@ export const lessons: Record<PublishedId, LessonContent> = {
   '10': lesson10,
   '11': lesson11,
   '12': lesson12,
+  '13': lesson13,
 };
