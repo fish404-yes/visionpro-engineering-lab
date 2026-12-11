@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test';
+
+test('continues from dual Mark, compares pivots, gates the angle, and saves the quiz', async ({ page }, info) => {
+  if (info.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/visionpro-engineering-lab/#/lessons/10');
+  await page.getByRole('link', { name: '下一课' }).click();
+  await expect(page.getByRole('heading', { name: '角度归一化与旋转补偿', exact: true })).toBeVisible();
+  await expect(page.locator('.katex')).toHaveCount(1);
+  const bench = page.getByRole('region', { name: '角度与补偿工位' });
+  const output = bench.getByTestId('rotation-output');
+  const delta = bench.getByTestId('rotation-delta');
+  const raw = bench.getByTestId('rotation-raw');
+  const grip = bench.getByTestId('rotation-grip');
+  const error = bench.getByTestId('rotation-error');
+  await expect(output).toHaveText('Base XY 515.82, 195.54 mm · 偏航 -24.00°');
+  await expect(grip).toHaveText('399.12, 262.28 px');
+  await expect(error).not.toHaveText('0.00 px');
+  await bench.getByLabel('旋转中心', { exact: true }).selectOption('midpoint');
+  await expect(grip).toHaveText('399.12, 262.28 px');
+  await expect(output).toHaveText('Base XY 515.82, 195.54 mm · 偏航 -24.00°');
+  await expect(error).toHaveText('0.00 px');
+  await bench.getByRole('checkbox', { name: '显示仅平移中心的误差' }).uncheck();
+  await expect(error).toHaveCount(0);
+
+  await bench.getByRole('button', { name: '正向跨界' }).click();
+  await expect(raw).toHaveText('-358.00°');
+  await expect(delta).toHaveText('2.00°');
+  await expect(output).toContainText('偏航 -2.00°');
+  await bench.getByRole('button', { name: '反向跨界' }).click();
+  await expect(raw).toHaveText('358.00°');
+  await expect(delta).toHaveText('-2.00°');
+  await expect(output).toContainText('偏航 2.00°');
+  await bench.getByRole('button', { name: '半圈临界' }).click();
+  await expect(delta).toHaveText('-180.00°');
+  await expect(bench.getByText(/偏航角超出/)).toBeVisible();
+  await expect(output).toHaveCount(0);
+  await bench.getByRole('button', { name: '第 10 课样例' }).click();
+  await bench.getByRole('checkbox', { name: '双 Mark 属于当前请求' }).uncheck();
+  await expect(bench.getByText(/不匹配或结果过期/)).toBeVisible();
+  await expect(output).toHaveCount(0);
+  await bench.getByRole('checkbox', { name: '双 Mark 属于当前请求' }).check();
+  await expect(output).toBeVisible();
+
+  const code = page.getByRole('region', { name: 'RotationCompensation.cs · 归一化与绕中心补偿' });
+  await code.getByRole('button', { name: '逐行讲解' }).click();
+  await expect(code.locator('.code-annotations')).toContainText('先把中心的偏置转到当前方向');
+  const quiz = page.locator('#quiz');
+  await quiz.getByRole('radio', { name: '+2°', exact: true }).check();
+  await quiz.getByRole('radio', { name: '用当前中点加上旋转后的 C₀−M₀', exact: true }).check();
+  await quiz.getByRole('radio', { name: '拦截本轮 Base 候选并记录越界', exact: true }).check();
+  await quiz.getByRole('radio', { name: '沿用已核对的 TCP 接口约定，避免再次补偿', exact: true }).check();
+  await quiz.getByRole('button', { name: '提交答案' }).click();
+  await expect(quiz.getByRole('status')).toHaveText('本次答对 4/4');
+  await page.getByRole('button', { name: '标记已学完' }).click();
+  await page.reload();
+  await expect(page.getByText('最近测验 4/4')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});

@@ -12,6 +12,7 @@ const views: Record<PublishedId, { input: string; tool: string; output: string; 
   '08': { input: 'PRODUCT POINT', tool: 'GetTransform', output: 'CALIBRATION', center: 'X / Y (mm)', name: '用同帧坐标空间树转换产品点，输出固定标定空间毫米坐标' },
   '09': { input: 'PATTERN POSE', tool: 'Pick Math', output: 'BASE TARGET', center: 'XY / Yaw', name: '旋转产品局部抓取偏置，输出经本轮校验的 Base 候选' },
   '10': { input: 'MARK A / B', tool: 'Dual Mark', output: 'BASE TARGET', center: 'ΔM / Δθ', name: '用同帧有向双点求相对示教的位移和方向角' },
+  '11': { input: 'ANGLE DELTA', tool: 'Compensate', output: 'BASE TARGET', center: 'XY / Yaw', name: '归一化角度差并围绕随动中心补偿抓取点' },
 };
 
 export function Blueprint({ lesson }: { lesson: PublishedId }) {
