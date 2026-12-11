@@ -10,6 +10,7 @@ const views: Record<PublishedId, { input: string; tool: string; output: string; 
   '06': { input: 'MATCHED POSE', tool: 'Fixture', output: 'PRODUCT SPACE', center: 'Product', name: '将 PMAlign 位姿挂接为产品空间，驱动检测 ROI 跟随工件' },
   '07': { input: 'FIXTURE IMAGE', tool: 'Caliper', output: 'EDGE POINT', center: 'X / Y', name: '通过本帧 Fixture 输出图在产品区域取样并读取边缘坐标' },
   '08': { input: 'PRODUCT POINT', tool: 'GetTransform', output: 'CALIBRATION', center: 'X / Y (mm)', name: '用同帧坐标空间树转换产品点，输出固定标定空间毫米坐标' },
+  '09': { input: 'PATTERN POSE', tool: 'Pick Math', output: 'BASE TARGET', center: 'XY / Yaw', name: '旋转产品局部抓取偏置，输出经本轮校验的 Base 候选' },
 };
 
 export function Blueprint({ lesson }: { lesson: PublishedId }) {

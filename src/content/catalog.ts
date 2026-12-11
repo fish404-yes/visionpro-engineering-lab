@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -88,6 +88,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '区分像素、根空间、标定与 Product，在同帧跟随 ROI 内找到边缘，并用 GetTransform 输出毫米坐标。',
     minutes: 45,
     topics: ['Calibration', '坐标空间树', '毫米输出'],
+  },
+  '09': {
+    summary: '用一个带方向的模板完成固定相机抓取定位，旋转局部偏置并输出经本轮校验的 Base 候选。',
+    minutes: 45,
+    topics: ['单点抓取', 'Base 与 TCP', '本帧发布'],
   },
 };
 

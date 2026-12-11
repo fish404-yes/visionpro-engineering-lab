@@ -1,0 +1,44 @@
+import { expect, test } from '@playwright/test';
+
+test('opens the lesson from calibration, reuses the pick workshop, and saves the quiz', async ({ page }, info) => {
+  if (info.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/visionpro-engineering-lab/#/lessons/08');
+  await page.getByRole('link', { name: '下一课' }).click();
+  await expect(page.getByRole('heading', { name: '单点抓取定位', exact: true })).toBeVisible();
+  const lab = page.getByRole('region', { name: '固定相机单点抓取练习' });
+  const decision = lab.getByRole('region', { name: '本轮决策' });
+  await expect(decision).toContainText('X 515.82 mm · Y 195.54 mm · 偏航 -24.00°');
+  await lab.getByRole('slider', { name: '工件旋转角' }).press('ArrowRight');
+  await expect(decision).toContainText('偏航 -25.00°');
+  await lab.getByRole('button', { name: '重置参数' }).click();
+  await lab.getByRole('button', { name: '记录本轮验证' }).click();
+  await lab.getByRole('button', { name: '坐标越界' }).click();
+  await expect(decision).toContainText('抓取位置超出 Base XY 允许范围');
+  await expect(decision).not.toContainText('Base 目标');
+  await lab.getByRole('button', { name: '记录本轮验证' }).click();
+  await lab.getByRole('button', { name: '帧号过期' }).click();
+  await expect(decision).toContainText('帧号不匹配或结果过期');
+  await lab.getByRole('button', { name: '记录本轮验证' }).click();
+  await lab.getByRole('button', { name: '握手未就绪' }).click();
+  await expect(decision).toContainText('工位握手未就绪');
+  await expect(decision).not.toContainText('Base 目标');
+  await expect(lab.getByRole('region', { name: '实战验证' })).toContainText('3 / 3');
+  await lab.getByRole('button', { name: '正常匹配' }).click();
+  await expect(decision).toContainText('模拟输出有效');
+
+  const code = page.getByRole('region', { name: 'PickResultGate.cs · 校验本轮抓取候选' });
+  await code.getByRole('button', { name: '逐行讲解' }).click();
+  await expect(code.locator('.code-annotations')).toContainText('保留源采集帧的请求号');
+  const quiz = page.locator('#quiz');
+  await quiz.getByRole('radio', { name: '旋转局部抓取偏置，再加当前模板原点', exact: true }).check();
+  await quiz.getByRole('radio', { name: '核对标定空间及其到 Base 的已验证关系', exact: true }).check();
+  await quiz.getByRole('radio', { name: '拒绝本轮结果，清有效输出并记录原因', exact: true }).check();
+  await quiz.getByRole('radio', { name: '控制器还要校验 TCP、Z、运动路径和安全互锁', exact: true }).check();
+  await quiz.getByRole('button', { name: '提交答案' }).click();
+  await expect(quiz.getByRole('status')).toHaveText('本次答对 4/4');
+  await page.getByRole('button', { name: '标记已学完' }).click();
+  await page.reload();
+  await expect(page.getByText('最近测验 4/4')).toBeVisible();
+  await expect(lab.getByRole('region', { name: '实战验证' })).toContainText('3 / 3');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});

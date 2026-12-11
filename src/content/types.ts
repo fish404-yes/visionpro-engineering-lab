@@ -32,7 +32,7 @@ export interface LessonContent {
   snippet: CodeExample;
   extraSnippets?: CodeExample[];
   pitfalls: { title: string; text: string }[];
-  exercise: { task: string; checks: string[]; simulator?: 'caliper-replay' | 'pmalign-practice' | 'fixture-practice' | 'inspection-station' | 'calibration-station' };
+  exercise: { task: string; checks: string[]; simulator?: 'caliper-replay' | 'pmalign-practice' | 'fixture-practice' | 'inspection-station' | 'calibration-station' | 'single-pick' };
   quiz: Question[];
   sources: SourceId[];
 }
