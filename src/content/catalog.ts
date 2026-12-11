@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -118,6 +118,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '将上下相机的靶标和持件定位统一到机器人 Base，解算贴合的末端 XY 与角度补偿。',
     minutes: 50,
     topics: ['双相机坐标链', '贴合基准', '末端 XY 与转角'],
+  },
+  '15': {
+    summary: '用当前工件位姿更新产品 ROI，把测量结果绑回采集帧，并拦截定位失败、旧图和旧位姿。',
+    minutes: 45,
+    topics: ['循环检测', 'Product ROI', '帧号校验'],
   },
 };
 

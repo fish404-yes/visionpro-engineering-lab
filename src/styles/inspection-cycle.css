@@ -1,0 +1,18 @@
+.cycle-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--body);
+  font-size: 13px;
+}
+.cycle-image { background: #24282c; }
+.cycle-reference-roi { fill: none; stroke: #ffd17a; stroke-width: 2; stroke-dasharray: 4 3; }
+.cycle-scan { stroke-width: 1; }
+.cycle-output .inspection-decision { margin: 7px 9px 9px; }
+.cycle-caption { margin: 0; padding: 0; }
+.cycle-history { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.cycle-history caption { text-align: left; background: var(--subtle); padding: 7px 9px; font-weight: 700; }
+.cycle-history :is(th, td) { padding: 5px 8px; border-top: 1px solid var(--line); }
+.cycle-history th { color: var(--muted); white-space: nowrap; }
+.cycle-history td:not(:last-child) { font-family: var(--mono); }
+.cycle-history [aria-current='step'] { background: var(--blue-bg); }

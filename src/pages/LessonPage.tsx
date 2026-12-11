@@ -13,6 +13,7 @@ import { RotationPractice } from '../components/RotationPractice';
 import { NinePointPractice } from '../components/NinePointPractice';
 import { EyeInHandPractice } from '../components/EyeInHandPractice';
 import { BondAlignmentPractice } from '../components/BondAlignmentPractice';
+import { InspectionCycle } from '../components/InspectionCycle';
 import { TechText } from '../components/Format';
 import { Quiz } from '../components/Quiz';
 import { SourceList } from '../components/SourceList';
@@ -120,6 +121,7 @@ function Lesson({ id }: { id: PublishedId }) {
             {lesson.exercise.simulator === 'nine-point-calibration' && <NinePointPractice />}
             {lesson.exercise.simulator === 'eye-in-hand' && <EyeInHandPractice />}
             {lesson.exercise.simulator === 'bond-alignment' && <BondAlignmentPractice />}
+            {lesson.exercise.simulator === 'inspection-cycle' && <InspectionCycle />}
           </section>
           <section id="quiz" className="lesson-section" tabIndex={-1}><h2>课后测试</h2><Quiz id={id} questions={lesson.quiz} /></section>
           <section id="lesson-sources" className="lesson-section" tabIndex={-1}><h2>官方引用</h2><SourceList ids={lesson.sources} /></section>

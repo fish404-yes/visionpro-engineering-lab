@@ -16,6 +16,7 @@ const views: Record<PublishedId, { input: string; tool: string; output: string; 
   '12': { input: '9 POINT PAIRS', tool: 'Calibrate', output: 'BASE TARGET', center: 'XY / mm', name: '训练仿射变换并用独立点验收后生成 Base 候选' },
   '13': { input: 'CAMERA POINT', tool: 'Hand-Eye', output: 'BASE POINT', center: 'C → E → B', name: '用固定安装外参与曝光位姿从相机换算至 Base' },
   '14': { input: 'UPPER / LOWER', tool: 'Align', output: 'FLANGE DELTA', center: 'ΔXY / Δθ', name: '统一两路定位到 Base 并求贴合末端补偿' },
+  '15': { input: 'CURRENT FRAME', tool: 'Inspect', output: 'TAGGED RESULT', center: 'Product ROI', name: '使用本帧位姿更新 Product ROI 并发布带来源帧号的测量' },
 };
 
 export function Blueprint({ lesson }: { lesson: PublishedId }) {

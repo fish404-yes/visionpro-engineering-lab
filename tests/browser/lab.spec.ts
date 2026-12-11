@@ -17,7 +17,7 @@ test('navigates the published workbench, all lessons, planned status and officia
   await expect(page.getByRole('heading', { name: '学习工作台' })).toBeVisible();
   await openNav(page, '课程目录', info.project.name === 'mobile');
   await expect(page.getByRole('main').locator('.directory-main li')).toHaveCount(22);
-  await expect(page.getByRole('main').locator('.directory-main').getByText('待开发', { exact: true })).toHaveCount(8);
+  await expect(page.getByRole('main').locator('.directory-main').getByText('待开发', { exact: true })).toHaveCount(7);
   await page.getByRole('main').getByRole('link', { name: /22 工业视觉项目验收/ }).click();
   await expect(page.getByText('第 22 课 · 待开发')).toBeVisible();
   await page.goBack();
