@@ -8,6 +8,7 @@ import { FixturePractice } from '../components/FixturePractice';
 import { InspectionStation } from '../components/InspectionStation';
 import { MathBlock } from '../components/MathBlock';
 import { PickWorkbench } from '../components/PickWorkbench';
+import { DualMarkPractice } from '../components/DualMarkPractice';
 import { TechText } from '../components/Format';
 import { Quiz } from '../components/Quiz';
 import { SourceList } from '../components/SourceList';
@@ -110,6 +111,7 @@ function Lesson({ id }: { id: PublishedId }) {
             {lesson.exercise.simulator === 'inspection-station' && <InspectionStation mode="caliper" />}
             {lesson.exercise.simulator === 'calibration-station' && <InspectionStation mode="calibration" />}
             {lesson.exercise.simulator === 'single-pick' && <PickWorkbench embedded />}
+            {lesson.exercise.simulator === 'dual-mark' && <DualMarkPractice />}
           </section>
           <section id="quiz" className="lesson-section" tabIndex={-1}><h2>课后测试</h2><Quiz id={id} questions={lesson.quiz} /></section>
           <section id="lesson-sources" className="lesson-section" tabIndex={-1}><h2>官方引用</h2><SourceList ids={lesson.sources} /></section>

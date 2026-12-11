@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test';
+
+test('opens lesson 10 from single-point pick, replays dual-mark faults, and saves the quiz', async ({ page }, info) => {
+  if (info.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/visionpro-engineering-lab/#/lessons/09');
+  await page.getByRole('link', { name: '下一课' }).click();
+  await expect(page.getByRole('heading', { name: '双 Mark 抓取定位', exact: true })).toBeVisible();
+  await expect(page.locator('.katex')).toHaveCount(1);
+  const lab = page.getByRole('region', { name: '双 Mark 抓取工位' });
+  const readout = lab.getByRole('region', { name: '双 Mark 本轮结果' });
+  const slot = readout.getByTestId('mark-center');
+  const spacing = readout.getByTestId('mark-spacing');
+  const relative = readout.getByTestId('mark-relative');
+  const output = readout.getByTestId('dual-output');
+  await expect(slot).toHaveText('356.00, 219.00 px / 36.00°');
+  await expect(spacing).toHaveText('120.00 px');
+  await expect(relative).toHaveText('62.00, -33.00 px / 24.00°');
+  await expect(output).toHaveText('Base XY 515.82, 195.54 mm · 偏航 -24.00°');
+
+  await lab.getByRole('button', { name: '点序颠倒' }).click();
+  await expect(slot).toHaveText('356.00, 219.00 px / -144.00°');
+  await expect(spacing).toHaveText('120.00 px');
+  await expect(readout.getByTestId('mark-ids')).toHaveText('B / 102 · A / 102');
+  await expect(readout.getByText(/点序颠倒或身份不符/)).toBeVisible();
+  await expect(relative).toHaveText('—');
+  await expect(output).toHaveCount(0);
+  await lab.getByRole('button', { name: 'B 点漏检' }).click();
+  await expect(readout.getByText(/单点漏检/)).toBeVisible();
+  await expect(output).toHaveCount(0);
+  await lab.getByRole('button', { name: '间距异常' }).click();
+  await expect(spacing).toHaveText('95.00 px');
+  await expect(readout.getByText(/超出示教间距/)).toBeVisible();
+  await expect(output).toHaveCount(0);
+  await lab.getByRole('button', { name: 'B 点为旧帧' }).click();
+  await expect(readout.getByText(/同一采集请求/)).toBeVisible();
+  await expect(output).toHaveCount(0);
+
+  await lab.getByRole('button', { name: '正常匹配' }).click();
+  const distance = lab.getByRole('slider', { name: '两点间距' });
+  for (let i = 0; i < 6; i++) await distance.press('ArrowRight');
+  await expect(spacing).toHaveText('126.00 px');
+  await expect(output).toBeVisible();
+  await distance.press('ArrowRight');
+  await expect(spacing).toHaveText('127.00 px');
+  await expect(output).toHaveCount(0);
+  await lab.getByRole('button', { name: '正常匹配' }).click();
+  await expect(output).toBeVisible();
+
+  const code = page.getByRole('region', { name: 'DualMark.cs · 从同帧 A、B 计算相对示教位姿' });
+  await code.getByRole('button', { name: '逐行讲解' }).click();
+  await expect(code.locator('.code-annotations')).toContainText('保留中点和长度，却翻转方向');
+  const quiz = page.locator('#quiz');
+  await quiz.getByRole('radio', { name: '+2°', exact: true }).check();
+  await quiz.getByRole('radio', { name: '中点和间距不变，方向反转 180°', exact: true }).check();
+  await quiz.getByRole('radio', { name: '本轮无效位和失败原因', exact: true }).check();
+  await quiz.getByRole('radio', { name: '先旋转 G₀−M₀，再加到当前中点 M', exact: true }).check();
+  await quiz.getByRole('button', { name: '提交答案' }).click();
+  await expect(quiz.getByRole('status')).toHaveText('本次答对 4/4');
+  await page.getByRole('button', { name: '标记已学完' }).click();
+  await page.reload();
+  await expect(page.getByText('最近测验 4/4')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});

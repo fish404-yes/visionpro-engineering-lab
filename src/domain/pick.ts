@@ -57,7 +57,7 @@ export function baseToPixel(base: Point, scale: number): Point {
   };
 }
 
-function inImage(point: Point): boolean {
+export function inImage(point: Point): boolean {
   return point.x >= 0 && point.x < camera.width && point.y >= 0 && point.y < camera.height;
 }
 

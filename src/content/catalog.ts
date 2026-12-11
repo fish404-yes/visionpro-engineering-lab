@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -93,6 +93,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '用一个带方向的模板完成固定相机抓取定位，旋转局部偏置并输出经本轮校验的 Base 候选。',
     minutes: 45,
     topics: ['单点抓取', 'Base 与 TCP', '本帧发布'],
+  },
+  '10': {
+    summary: '从同一帧的 A、B 中点和方向角求相对示教位姿，拦截点序颠倒、漏检与异常间距。',
+    minutes: 45,
+    topics: ['双 Mark', '相对示教位姿', '点序与间距'],
   },
 };
 

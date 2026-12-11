@@ -1,0 +1,18 @@
+.dual-workbench { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.dual-workbench > h3, .dual-description { margin: 0; }
+.dual-description { font-size: 13px; }
+.dual-teach { stroke: var(--muted); fill: var(--surface); }
+.dual-teach line { stroke-width: 1.8; stroke-dasharray: 6 4; }
+.dual-teach text, .dual-current text { stroke: none; fill: var(--ink); }
+.dual-current, .dual-grip { stroke: var(--blue); fill: var(--surface); stroke-width: 2.6px; }
+.dual-current.invalid, .dual-grip.invalid { stroke: var(--warning); }
+.dual-grip { stroke: var(--good); }
+.dual-workbench .lab-slider small { color: var(--blue-strong); font: 650 12px var(--mono); }
+.dual-ready { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.dual-ready input { accent-color: var(--blue); }
+.dual-readout dl { margin: 0; padding: 3px 12px; }
+.dual-readout dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; padding: 5px 0; }
+.dual-readout dl div + div { border-top: 1px solid var(--line); }
+.dual-readout dt { color: var(--body); font-size: 12px; }
+.dual-readout dd { margin: 0; overflow-wrap: anywhere; font: 650 12px/1.6 var(--mono); }
+.dual-workbench .decision-banner p { color: inherit; }
