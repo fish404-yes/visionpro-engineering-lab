@@ -29,6 +29,8 @@ export const cells = [
   { u: 40, v: 63, id: 3 }, { u: 104, v: 63, id: 4 },
 ];
 
+export const cellShape = { halfWidth: 5.2, halfHeight: 4.2, radius: 1.4, beadInset: 0.65, beadHalfWidth: 0.28 };
+
 function contains({ width, height }: typeof rangeGrid, { u, v }: PixelIndex) {
   return Number.isInteger(u) && Number.isInteger(v) && u >= 0 && v >= 0 && u < width && v < height;
 }
@@ -47,9 +49,9 @@ export function rangeToGray(pixel: PixelIndex, view: GrayView) {
 
 function cellDistance({ u, v }: PixelIndex, center: PixelIndex) {
   // Rounded rectangle signed distance, using physical spacing to generate the fixture sample.
-  const radius = 1.4;
-  const x = Math.abs(u - center.u) * scanCalibration.dx - (5.2 - radius);
-  const y = Math.abs(v - center.v) * scanCalibration.dy - (4.2 - radius);
+  const { halfWidth, halfHeight, radius } = cellShape;
+  const x = Math.abs(u - center.u) * scanCalibration.dx - (halfWidth - radius);
+  const y = Math.abs(v - center.v) * scanCalibration.dy - (halfHeight - radius);
   return Math.hypot(Math.max(0, x), Math.max(0, y)) + Math.min(Math.max(x, y), 0) - radius;
 }
 
@@ -60,7 +62,7 @@ function inPatch(a: PixelIndex, b: PixelIndex, columns: number, rows: number) {
 export function sampleRange(pixel: PixelIndex) {
   if (!contains(rangeGrid, pixel)) return null;
   const cell = cells.find((center) => cellDistance(pixel, center) <= 0);
-  const onBead = cell && Math.abs(cellDistance(pixel, cell) + 0.65) <= 0.28;
+  const onBead = cell && Math.abs(cellDistance(pixel, cell) + cellShape.beadInset) <= cellShape.beadHalfWidth;
   const fixtureRecess = inPatch(pixel, heightPresets.zero, 2, 1);
   const raw = inPatch(pixel, heightPresets.missing, 3, 1) ? missingCode
     : fixtureRecess ? 0 : onBead ? 1420 : cell ? 1000 : 520;

@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -128,6 +128,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '用四电芯激光轮廓扫描对齐灰度和高度图，将原始索引与高度码换算成毫米并排除无效点。',
     minutes: 45,
     topics: ['激光轮廓扫描', '灰度与高度对齐', '毫米坐标'],
+  },
+  '17': {
+    summary: '为四颗电芯分别拟合基材平面，用独立样点复核，再比较胶顶沿 Z 的高度差和法向距离。',
+    minutes: 50,
+    topics: ['基材取样', '平面拟合与复核', '相对高度'],
   },
 };
 

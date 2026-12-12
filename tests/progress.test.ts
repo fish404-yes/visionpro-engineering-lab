@@ -18,9 +18,9 @@ const second: Progress = {
   labChecks: ['stale', 'nominal'],
 };
 
-test('exposes all 22 lessons with 01–16 available', () => {
+test('exposes all 22 lessons with 01–17 available', () => {
   assert.deepEqual(allLessons.map(({ id }) => id), Array.from({ length: 22 }, (_, index) => String(index + 1).padStart(2, '0')));
-  assert.deepEqual(publishedIds, ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16']);
+  assert.deepEqual(publishedIds, ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17']);
 });
 
 test('merges lesson 04 into first-release learning records', () => {
