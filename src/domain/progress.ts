@@ -1,3 +1,4 @@
+import { isCredit } from './training-track.ts';
 import { isCaseCheck } from '../content/cases.ts';
 import { isPublished, type PublishedId } from '../content/catalog.ts';
 import { isGuideId, type GuideId } from '../content/quick-start.ts';
@@ -25,10 +26,13 @@ export interface Progress {
   labChecks: ExerciseId[];
   guideChecks: GuideId[];
   caseChecks: string[];
+  trainingChecks: string[];
+  trainingMistakes: string[];
 }
 
 export const emptyProgress: Progress = {
   caseChecks: [],
+  trainingChecks: [], trainingMistakes: [],
   format: progressFormat, version: 1, lastLesson: null, lessons: {}, labChecks: [], guideChecks: [],
 };
 
@@ -89,7 +93,13 @@ export function parseProgress(text: string): Progress {
   if (!Array.isArray(checks) || !checks.every(isGuideId)) throw new Error('跟练记录格式有误。');
   const cases = input.caseChecks === undefined ? [] : input.caseChecks;
   if (!Array.isArray(cases) || !cases.every(isCaseCheck)) throw new Error('2D 案例记录格式有误。');
-  return { ...emptyProgress, lastLesson, lessons, labChecks, guideChecks: [...new Set(checks)], caseChecks: [...new Set(cases)] };
+  function credits(field: unknown) {
+    if (field === undefined) return [];
+    if (!Array.isArray(field) || !field.every(isCredit)) throw new Error('脚本和工程训练记录格式有误。');
+    return [...new Set(field)];
+  }
+  return { ...emptyProgress, lastLesson, lessons, labChecks, guideChecks: [...new Set(checks)], caseChecks: [...new Set(cases)],
+    trainingChecks: credits(input.trainingChecks), trainingMistakes: credits(input.trainingMistakes) };
 }
 
 function latest<T extends { at: string }>(left: T | null, right: T | null): T | null {
@@ -116,5 +126,7 @@ export function mergeProgress(local: Progress, incoming: Progress): Progress {
     labChecks: [...new Set([...local.labChecks, ...incoming.labChecks])],
     guideChecks: [...new Set([...local.guideChecks, ...incoming.guideChecks])],
     caseChecks: [...new Set([...local.caseChecks, ...incoming.caseChecks])],
+    trainingChecks: [...new Set([...local.trainingChecks, ...incoming.trainingChecks])],
+    trainingMistakes: [...new Set([...incoming.trainingMistakes, ...local.trainingMistakes])],
   };
 }

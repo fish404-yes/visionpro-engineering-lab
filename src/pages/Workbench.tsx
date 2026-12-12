@@ -5,6 +5,7 @@ import { GuideDrawing } from '../components/GuideDrawing';
 import { guideIds, guideUrl, scriptIds } from '../content/quick-start';
 import { evaluateFixture, fixturePresets } from '../domain/fixture-practice';
 import { allLessons, lessonById, lessonOverview, publishedIds } from '../content/catalog';
+import { studyPlan } from '../domain/training-track';
 import { exercises } from '../domain/pick';
 import { useProgress } from '../domain/progress-store';
 import '../styles/quick-start.css';
@@ -21,6 +22,7 @@ const shortPath = [
 
 export function Workbench() {
   const { progress } = useProgress();
+  const practice = studyPlan(progress.trainingChecks, progress.trainingMistakes);
   const completed = publishedIds.filter((id) => progress.lessons[id]?.completedAt);
   const mastered = publishedIds.filter((id) => {
     const quiz = progress.lessons[id]?.quiz;
@@ -74,6 +76,13 @@ export function Workbench() {
         </div>
         <div className="hero-visual"><Blueprint lesson={next} /></div>
       </section>}
+      <nav className="study-links" aria-label="工程训练">
+        <Link to="/scripts"><Code2 size={18}/> C# 脚本训练室 <span>{practice.count}/16</span></Link>
+        <Link to={practice.next ? '/scripts/' + practice.next : '/scripts'}>
+          {practice.review.length ? '复练错题' : practice.next ? '今日练习' : '全部通过'} {practice.next} <ArrowRight size={14}/>
+        </Link>
+        <Link to="/assembly">流程搭建与排故 <ArrowRight size={14}/></Link>
+      </nav>
       <div className="resume-row">
         {toPractice ? <Link to={'/lessons/' + next}>
           <BookOpen size={16} /><span>当前课程</span><strong>{next} · {lessonById.get(next)?.title}</strong>

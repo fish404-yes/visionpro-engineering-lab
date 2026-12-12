@@ -1,0 +1,12 @@
+        if (cells.Length != 4) return "BLOCK";
+        var seen = new HashSet<int>();
+        var ng = new List<int>();
+        foreach (var cell in cells)
+        {
+            if (cell.Id < 1 || cell.Id > 4 || !seen.Add(cell.Id)) return "BLOCK";
+            if (cell.Frame != request || cell.Height is not double h || !double.IsFinite(h))
+                return "BLOCK";
+            if (h < 0.8 || h > 1.2) ng.Add(cell.Id);
+        }
+        ng.Sort();
+        return ng.Count == 0 ? "OK" : "NG," + string.Join(",", ng);

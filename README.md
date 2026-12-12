@@ -4,6 +4,21 @@
 
 [打开学习工作台](https://fish404-yes.github.io/visionpro-engineering-lab/)
 
+## C# 脚本训练室
+
+从 [S01 保存分数](https://fish404-yes.github.io/visionpro-engineering-lab/#/scripts/S01) 起步，或先试 [S12 漏掉第四件](https://fish404-yes.github.io/visionpro-engineering-lab/#/scripts/S12)。在 [16 题目录](https://fish404-yes.github.io/visionpro-engineering-lab/#/scripts) 可以查看待复练步骤、本地自测记录和四周路线。
+
+1. 找出一帧原输出与目标不一致的样例。
+2. 单步查看输入、变量和输出。页面回放预先运行的 .NET 10 教学程序，循环会出现多次，提前返回会跳过后续记录点。
+3. 补齐原方法体，再根据新要求改动逻辑。网页按指定语句核对，其他等价解法请在本地编译。
+4. 用第四组数据预测输出，展开原课 VP 工程上下文，区分纯 C#、原生 SDK 和公司封装。
+
+[下载 C# 工程包](https://fish404-yes.github.io/visionpro-engineering-lab/visionpro/csharp-training.zip)。解压后进入 S01 等目录，使用 .NET 10 SDK 运行 `dotnet run`。目标为 4/4。Final 要独立写四电芯汇总方法，目标为 10/10。只处理模拟的高度代表值，不执行整圈检测。参考文件独立放在 Answers。程序会在运行目录写出对应的 .result.json，网站「学习记录」可导入全部通过的报告。仅用于个人自评，不验证文件签名或实际设备。
+
+[流程搭建与排故](https://fish404-yes.github.io/visionpro-engineering-lab/#/assembly) 可从空流程添加、排序和删除工具，或加载错接的流程。定位采用示例位姿，孔心和卡尺使用合成灰度数据，双 Mark 只计算离线候选。每个项目用四组工况验收。网页不执行用户代码、不发送运动指令。
+
+维护者修改练习后，用 Node 24 和 .NET 10 SDK 运行 `node scripts/build-training.mjs`，从同一组课程数据生成网页回放与下载包，随后运行 `npm run check`。Pages 使用已提交的录制数据和压缩包。
+
 ## 2D 案例跟练
 
 在 [11 个现场案例](https://fish404-yes.github.io/visionpro-engineering-lab/#/cases) 中任选一题，按「看结果 → 造故障 → 再验证 → 写 C#」练习。每次核对使用当前模拟器的状态。C# 填空只检查约定的答案，可从页面顶部进入完整配置和逐行讲解。

@@ -23,6 +23,7 @@ import { Quiz } from '../components/Quiz';
 import { SourceList } from '../components/SourceList';
 import { StepDiagram } from '../components/StepDiagram';
 import { isPublished, lessonById, lessonOverview, publishedIds, type PublishedId } from '../content/catalog';
+import { training } from '../content/training';
 import { isCase } from '../content/cases';
 import { lessons } from '../content/lessons';
 import { guideUrl, isGuideId, quickStarts, type ScriptId } from '../content/quick-start';
@@ -126,6 +127,8 @@ function Lesson({ id }: { id: PublishedId }) {
           </section>
           <section id="code" className="lesson-section" tabIndex={-1}>
             <h2>C# 代码案例</h2>
+            <div className="quick-jumps">{Object.entries(training).filter(([, task]) => task.lesson === id).map(([key, task]) =>
+              <Link key={key} className="text-link" to={'/scripts/' + key}>{key} · {task.name}</Link>)}</div>
             {drill && <Link className="text-link code-drill" to={guideUrl(drill)}>动手改一行，看看结果 <ArrowRight size={14} /></Link>}
             <div className="lesson-code-stack">
               <CodeViewer example={lesson.snippet} />

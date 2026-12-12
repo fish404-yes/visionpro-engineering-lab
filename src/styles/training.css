@@ -1,0 +1,72 @@
+.training button.text-link { border: 0; background: transparent; padding: 6px 0; color: var(--blue); }
+.train-excerpt { display: block; color: var(--blue); font: 14px/1.8 var(--mono); padding-top: 5px; }
+.train-weeks { line-height: 1.8; padding-left: 24px; }
+.training { max-width: 1140px; color: var(--ink); overflow-wrap: anywhere; }
+.training h1 { margin: 14px 0 9px; font-size: clamp(22px, 3vw, 30px); }
+.training h2 { font-size: 18px; line-height: 1.6; margin: 0 0 8px; }
+.training > p, .train-panel > p, .train-note > p, .train-watch p { color: var(--body); margin: 9px 0 15px; line-height: 1.8; }
+.training small { display: block; font-size: 13px; color: var(--muted); margin: 4px 0; }
+.training summary { font-weight: 600; color: var(--blue); padding: 8px 0; }
+.train-row, .train-feature { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; }
+.train-row:not(.controls) > :first-child { margin-right: auto; }
+.train-feature { background: var(--blue-bg); padding: 20px; justify-content: space-between; border-left: 3px solid var(--blue); }
+.train-feature > div { flex: 1 1 350px; }
+.train-note { margin: 12px 0; padding: 6px 16px; border: 1px solid var(--line); background: var(--surface); }
+.train-list { margin: 27px 0; }
+.train-list a { padding: 13px 16px; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 16px; border: 1px solid var(--line); background: var(--surface); }
+.train-list a + a { border-top: none; }
+.train-list a:hover, .train-data button:hover { background: var(--hover); }
+.train-list strong { font-size: 16px; }
+.train-list code, .training h1 code { color: var(--blue); }
+.train-tabs, .train-projects { display: flex; gap: 1px; margin: 18px 0 0; background: var(--line); }
+.train-tabs button, .train-projects a { flex: 1; border: none; border-bottom: 2px solid transparent; padding: 12px 3px; text-align: center; font-size: 14px; color: var(--muted); font-weight: 600; background: var(--subtle); }
+.training [aria-pressed=true], .train-projects [aria-current] { color: var(--blue); border-color: var(--blue); background: var(--blue-bg); }
+.train-panel { border: 1px solid var(--line); background: var(--surface); padding: 20px; min-width: 0; }
+.train-panel .train-args { font-size: 14px; color: var(--muted); margin-top: 0; }
+.train-args code { color: var(--ink); font: 14px/1.7 var(--mono); }
+.train-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; margin: 16px 0; }
+.train-source { background: #122032; color: #e6efff; border-radius: 6px; overflow: hidden; }
+.train-source .train-row { background: #1f3249; color: #c5d7ee; font-size: 13px; padding: 8px 12px; }
+.train-source button, .flow-node button { border: 0; background: transparent; color: inherit; padding: 5px 7px; }
+.train-source pre { margin: 10px 0; white-space: pre-wrap; font: 14px/1.85 var(--mono); }
+.train-source pre > span { display: block; padding: 3px 8px 3px 38px; position: relative; border-left: 3px solid transparent; }
+.train-source pre i { user-select: none; position: absolute; left: 10px; color: #adc3dc; font-style: normal; }
+.train-source pre [data-active=true] { background: #264668; border-color: #7fcdff; }
+.train-watch { border: 1px solid var(--line); border-radius: 5px; padding: 15px; background: var(--subtle); }
+.train-watch strong { color: var(--blue); font: 600 16px/1.8 var(--mono); }
+.train-panel .controls { margin: 14px 0; }
+.training textarea { display: block; width: 100%; min-height: 170px; padding: 12px; resize: vertical; border-radius: 5px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 15px/1.72 var(--mono); }
+.train-data { display: grid; border: 1px solid var(--line); }
+.train-data > * { padding: 13px; background: var(--subtle); text-align: left; display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+.train-data > button { border: none; border-top: 1px solid var(--line); background: var(--surface); align-items: center; font: 14px/1.65 var(--mono); }
+.train-data > button:disabled { opacity: 1; }
+.train-data code { color: var(--muted); display: block; font-size: 13px; }
+.train-next { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 16px; color: var(--good); }
+.training .train-ok { color: var(--good); }
+.training .train-bad { color: var(--warning); font-weight: 600; }
+.train-map { display: block; padding: 10px 0; border-top: 1px solid var(--line); color: var(--blue); }
+.flow-build { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); }
+.flow-node { display: flex; align-items: center; gap: 3px; border-top: 1px solid var(--line); min-height: 42px; }
+.flow-node span { flex: 1; padding-left: 7px; font-weight: 600; }
+.flow-node button:hover { background: var(--hover); }
+.flow-node button:disabled { opacity: .3; }
+.train-port { display: block; font-weight: 600; margin: 15px 0; }
+.train-port select { display: block; margin-top: 7px; color: var(--ink); background: var(--subtle); width: 100%; padding: 9px; border: 1px solid var(--line); }
+.flow-image { background: #2e3742; margin: 14px auto 0; }
+.flow-image svg { display: block; width: 100%; }
+.flow-build ol { line-height: 1.8; padding: 0 0 10px 22px; }
+@media (max-width: 1000px) {
+  .train-split { grid-template-columns: 100%; gap: 10px; }
+}
+@media (max-width: 620px) {
+  .train-row { gap: 8px 12px; }
+  .train-panel, .train-feature, .train-note { padding: 12px; }
+  .train-list a { padding: 12px 9px; gap: 9px; }
+  .train-list strong, .training textarea { font-size: 16px; }
+  .train-tabs button, .train-projects a { font-size: 12px; padding: 12px 1px; }
+  .train-data > * { padding: 10px 5px; gap: 5px; }
+  .train-data > button, .train-data code { font-size: 12px; }
+  .train-panel h2 { font-size: 16px; }
+  .train-source pre { font-size: 13px; }
+  .train-watch { padding: 10px; }
+}

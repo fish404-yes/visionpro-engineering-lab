@@ -8,6 +8,8 @@ import { Workbench } from './pages/Workbench';
 import { Curriculum, OfficialSources, Unavailable } from './pages/Directory';
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const Cases = lazy(() => import('./pages/Cases'));
+const Training = lazy(() => import('./pages/Training'));
+const Assembly = lazy(() => import('./pages/Assembly'));
 const PickLab = lazy(() => import('./pages/PickLab'));
 
 const themeKey = 'visionpro-engineering-lab:theme';
@@ -20,6 +22,8 @@ function currentPage(path: string) {
   if (path === '/') return '学习工作台';
   if (path === '/curriculum') return '课程目录';
   if (path.startsWith('/cases')) return '2D 案例跟练';
+  if (path.startsWith('/scripts')) return 'C# 脚本训练室';
+  if (path.startsWith('/assembly')) return '流程搭建与排故';
   if (path === '/lab/single-pick') return '单点抓取实验';
   if (path === '/sources') return '官方资料';
   const id = path.match(/^\/lessons\/([^/]+)$/)?.[1];
@@ -71,6 +75,8 @@ export function App() {
             <Route path="/curriculum" element={<Curriculum groups={courseGroups} />} />
             <Route path="/lessons/:id" element={<LessonPage />} />
             <Route path="/cases/:id?" element={<Cases />} />
+            <Route path="/scripts/:id?" element={<Training />} />
+            <Route path="/assembly/:id?" element={<Assembly />} />
             <Route path="/lab/single-pick" element={<PickLab />} />
             <Route path="/sources" element={<OfficialSources />} />
             <Route path="*" element={<Unavailable />} />

@@ -1,4 +1,4 @@
-import { BookOpen, ChevronDown, CircleCheck, Crosshair, FileText, LayoutGrid, ScanLine, X } from 'lucide-react';
+import { BookOpen, ChevronDown, CircleCheck, Code2, Crosshair, FileText, LayoutGrid, ScanLine, Workflow, X } from 'lucide-react';
 import type { RefObject } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { guideIds, guideUrl } from '../content/quick-start';
@@ -17,6 +17,8 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
 const mainNav = [
   { link: '/', label: '学习工作台', icon: LayoutGrid },
   { link: '/curriculum', label: '课程目录', icon: BookOpen },
+  { link: '/scripts', label: 'C# 脚本训练室', icon: Code2 },
+  { link: '/assembly', label: '流程搭建与排故', icon: Workflow },
   { link: '/cases', label: '2D 案例跟练', icon: ScanLine },
   { link: '/lab/single-pick', label: '单点抓取实验', icon: Crosshair },
   { link: '/sources', label: '官方资料', icon: FileText },

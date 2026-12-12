@@ -1,7 +1,8 @@
 import { Database, Download, FolderUp, X } from 'lucide-react';
 import { type ChangeEvent, useRef, useState } from 'react';
 import { parseProgress } from '../domain/progress';
-import { importProgress, useProgress } from '../domain/progress-store';
+import { importProgress, recordTraining, useProgress } from '../domain/progress-store';
+import { localReport } from '../domain/training-track';
 
 export function ProgressDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -29,6 +30,12 @@ export function ProgressDialog() {
     }
     try {
       const body = (await file.text()).replace(/^\uFEFF/, '');
+      const local = localReport(JSON.parse(body));
+      if (local) {
+        recordTraining('local-' + local, true);
+        setMessage(local + ' 本地自测结果已导入。');
+        return;
+      }
       const persisted = importProgress(parseProgress(body));
       setMessage(persisted ? '已合并并保存学习记录。' : '已合并到本次会话，浏览器存储不可用。');
     } catch (error) {
@@ -50,7 +57,7 @@ export function ProgressDialog() {
             <X size={19} />
           </button>
         </div>
-        <p className="dialog-description">导入 JSON 可合并已完成课程、最近测验、实验记录、跟练和 2D 案例通过项。练习中输入的代码不写入备份。</p>
+        <p className="dialog-description">可合并网站备份或导入 .NET 练习生成的 .result.json。导入的本地通过记录仅供自评，独立于网页进度。代码不写入备份。</p>
         <div className="dialog-actions">
           <button className="button button-primary" type="button" onClick={download}><Download size={16} /> 导出 JSON</button>
           <button className="button" type="button" onClick={() => input.current?.click()}><FolderUp size={16} /> 导入 JSON</button>

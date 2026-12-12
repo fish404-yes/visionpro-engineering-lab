@@ -1,0 +1,2858 @@
+{
+ "S01": {
+  "before": [
+   {
+    "output": "0.95",
+    "steps": [
+     {
+      "line": 0,
+      "value": "input=0.95 · score=0.95"
+     },
+     {
+      "line": 1,
+      "value": "text=0.95"
+     },
+     {
+      "line": 2,
+      "value": "显示=0.95"
+     }
+    ]
+   },
+   {
+    "output": "0.95",
+    "steps": [
+     {
+      "line": 0,
+      "value": "input=0.63 · score=0.95"
+     },
+     {
+      "line": 1,
+      "value": "text=0.95"
+     },
+     {
+      "line": 2,
+      "value": "显示=0.95"
+     }
+    ]
+   },
+   {
+    "output": "0.95",
+    "steps": [
+     {
+      "line": 0,
+      "value": "input=0.00 · score=0.95"
+     },
+     {
+      "line": 1,
+      "value": "text=0.95"
+     },
+     {
+      "line": 2,
+      "value": "显示=0.95"
+     }
+    ]
+   },
+   {
+    "output": "0.95",
+    "steps": [
+     {
+      "line": 0,
+      "value": "input=0.87 · score=0.95"
+     },
+     {
+      "line": 1,
+      "value": "text=0.95"
+     },
+     {
+      "line": 2,
+      "value": "显示=0.95"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "0.95",
+    "steps": [
+     {
+      "line": 0,
+      "value": "input=0.95 · score=0.95"
+     },
+     {
+      "line": 1,
+      "value": "text=0.95"
+     },
+     {
+      "line": 2,
+      "value": "显示=0.95"
+     }
+    ]
+   },
+   {
+    "output": "0.63",
+    "steps": [
+     {
+      "line": 0,
+      "value": "input=0.63 · score=0.63"
+     },
+     {
+      "line": 1,
+      "value": "text=0.63"
+     },
+     {
+      "line": 2,
+      "value": "显示=0.63"
+     }
+    ]
+   },
+   {
+    "output": "0.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "input=0.00 · score=0.00"
+     },
+     {
+      "line": 1,
+      "value": "text=0.00"
+     },
+     {
+      "line": 2,
+      "value": "显示=0.00"
+     }
+    ]
+   },
+   {
+    "output": "0.87",
+    "steps": [
+     {
+      "line": 0,
+      "value": "input=0.87 · score=0.87"
+     },
+     {
+      "line": 1,
+      "value": "text=0.87"
+     },
+     {
+      "line": 2,
+      "value": "显示=0.87"
+     }
+    ]
+   }
+  ]
+ },
+ "S02": {
+  "before": [
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "limit=0.90"
+     },
+     {
+      "line": 1,
+      "value": "ok=False"
+     },
+     {
+      "line": 2,
+      "value": "score=0.95 · ok=True"
+     },
+     {
+      "line": 3,
+      "value": "ok=True"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "limit=0.90"
+     },
+     {
+      "line": 1,
+      "value": "ok=False"
+     },
+     {
+      "line": 2,
+      "value": "score=0.9 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "ok=False"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "limit=0.90"
+     },
+     {
+      "line": 1,
+      "value": "ok=False"
+     },
+     {
+      "line": 2,
+      "value": "score=0.89 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "ok=False"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "limit=0.90"
+     },
+     {
+      "line": 1,
+      "value": "ok=False"
+     },
+     {
+      "line": 2,
+      "value": "score=0.899 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "ok=False"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "limit=0.90"
+     },
+     {
+      "line": 1,
+      "value": "ok=False"
+     },
+     {
+      "line": 2,
+      "value": "score=0.95 · ok=True"
+     },
+     {
+      "line": 3,
+      "value": "ok=True"
+     }
+    ]
+   },
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "limit=0.90"
+     },
+     {
+      "line": 1,
+      "value": "ok=False"
+     },
+     {
+      "line": 2,
+      "value": "score=0.9 · ok=True"
+     },
+     {
+      "line": 3,
+      "value": "ok=True"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "limit=0.90"
+     },
+     {
+      "line": 1,
+      "value": "ok=False"
+     },
+     {
+      "line": 2,
+      "value": "score=0.89 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "ok=False"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "limit=0.90"
+     },
+     {
+      "line": 1,
+      "value": "ok=False"
+     },
+     {
+      "line": 2,
+      "value": "score=0.899 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "ok=False"
+     }
+    ]
+   }
+  ]
+ },
+ "S03": {
+  "before": [
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "enough=True"
+     },
+     {
+      "line": 1,
+      "value": "found=True · ok=True"
+     },
+     {
+      "line": 2,
+      "value": "ok=True"
+     }
+    ]
+   },
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "enough=True"
+     },
+     {
+      "line": 1,
+      "value": "found=False · ok=True"
+     },
+     {
+      "line": 2,
+      "value": "ok=True"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "enough=False"
+     },
+     {
+      "line": 1,
+      "value": "found=True · ok=False"
+     },
+     {
+      "line": 2,
+      "value": "ok=False"
+     }
+    ]
+   },
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "enough=True"
+     },
+     {
+      "line": 1,
+      "value": "found=False · ok=True"
+     },
+     {
+      "line": 2,
+      "value": "ok=True"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "enough=True"
+     },
+     {
+      "line": 1,
+      "value": "found=True · ok=True"
+     },
+     {
+      "line": 2,
+      "value": "ok=True"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "enough=True"
+     },
+     {
+      "line": 1,
+      "value": "found=False · ok=False"
+     },
+     {
+      "line": 2,
+      "value": "ok=False"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "enough=False"
+     },
+     {
+      "line": 1,
+      "value": "found=True · ok=False"
+     },
+     {
+      "line": 2,
+      "value": "ok=False"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "enough=True"
+     },
+     {
+      "line": 1,
+      "value": "found=False · ok=False"
+     },
+     {
+      "line": 2,
+      "value": "ok=False"
+     }
+    ]
+   }
+  ]
+ },
+ "S04": {
+  "before": [
+   {
+    "output": "0.92",
+    "steps": [
+     {
+      "line": 0,
+      "value": "类型=Double · valid=True"
+     },
+     {
+      "line": 1,
+      "value": "value=0.92"
+     },
+     {
+      "line": 2,
+      "value": "输出=0.92"
+     }
+    ]
+   },
+   {
+    "output": "0.92",
+    "steps": [
+     {
+      "line": 0,
+      "value": "类型=String · valid=True"
+     },
+     {
+      "line": 1,
+      "value": "value=0.92"
+     },
+     {
+      "line": 2,
+      "value": "输出=0.92"
+     }
+    ]
+   },
+   {
+    "output": "TYPE",
+    "steps": [
+     {
+      "line": 0,
+      "value": "类型=null · valid=False"
+     },
+     {
+      "line": 1,
+      "value": "value=TYPE"
+     },
+     {
+      "line": 2,
+      "value": "输出=TYPE"
+     }
+    ]
+   },
+   {
+    "output": "1",
+    "steps": [
+     {
+      "line": 0,
+      "value": "类型=Int32 · valid=True"
+     },
+     {
+      "line": 1,
+      "value": "value=1"
+     },
+     {
+      "line": 2,
+      "value": "输出=1"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "0.92",
+    "steps": [
+     {
+      "line": 0,
+      "value": "类型=Double · valid=True"
+     },
+     {
+      "line": 1,
+      "value": "value=0.92"
+     },
+     {
+      "line": 2,
+      "value": "输出=0.92"
+     }
+    ]
+   },
+   {
+    "output": "TYPE",
+    "steps": [
+     {
+      "line": 0,
+      "value": "类型=String · valid=False"
+     },
+     {
+      "line": 1,
+      "value": "value=TYPE"
+     },
+     {
+      "line": 2,
+      "value": "输出=TYPE"
+     }
+    ]
+   },
+   {
+    "output": "TYPE",
+    "steps": [
+     {
+      "line": 0,
+      "value": "类型=null · valid=False"
+     },
+     {
+      "line": 1,
+      "value": "value=TYPE"
+     },
+     {
+      "line": 2,
+      "value": "输出=TYPE"
+     }
+    ]
+   },
+   {
+    "output": "TYPE",
+    "steps": [
+     {
+      "line": 0,
+      "value": "类型=Int32 · valid=False"
+     },
+     {
+      "line": 1,
+      "value": "value=TYPE"
+     },
+     {
+      "line": 2,
+      "value": "输出=TYPE"
+     }
+    ]
+   }
+  ]
+ },
+ "S05": {
+  "before": [
+   {
+    "output": "ON",
+    "steps": [
+     {
+      "line": 0,
+      "value": "previous=False · output=False"
+     },
+     {
+      "line": 1,
+      "value": "ran=True · count=1 · output=True"
+     },
+     {
+      "line": 2,
+      "value": "output=True"
+     }
+    ]
+   },
+   {
+    "output": "ON",
+    "steps": [
+     {
+      "line": 0,
+      "value": "previous=True · output=True"
+     },
+     {
+      "line": 1,
+      "value": "ran=False · count=1 · output=True"
+     },
+     {
+      "line": 2,
+      "value": "output=True"
+     }
+    ]
+   },
+   {
+    "output": "ON",
+    "steps": [
+     {
+      "line": 0,
+      "value": "previous=True · output=True"
+     },
+     {
+      "line": 1,
+      "value": "ran=True · count=0 · output=True"
+     },
+     {
+      "line": 2,
+      "value": "output=True"
+     }
+    ]
+   },
+   {
+    "output": "ON",
+    "steps": [
+     {
+      "line": 0,
+      "value": "previous=True · output=True"
+     },
+     {
+      "line": 1,
+      "value": "ran=False · count=0 · output=True"
+     },
+     {
+      "line": 2,
+      "value": "output=True"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "ON",
+    "steps": [
+     {
+      "line": 0,
+      "value": "previous=False · output=False"
+     },
+     {
+      "line": 1,
+      "value": "ran=True · count=1 · output=True"
+     },
+     {
+      "line": 2,
+      "value": "output=True"
+     }
+    ]
+   },
+   {
+    "output": "OFF",
+    "steps": [
+     {
+      "line": 0,
+      "value": "previous=True · output=False"
+     },
+     {
+      "line": 1,
+      "value": "ran=False · count=1 · output=False"
+     },
+     {
+      "line": 2,
+      "value": "output=False"
+     }
+    ]
+   },
+   {
+    "output": "OFF",
+    "steps": [
+     {
+      "line": 0,
+      "value": "previous=True · output=False"
+     },
+     {
+      "line": 1,
+      "value": "ran=True · count=0 · output=False"
+     },
+     {
+      "line": 2,
+      "value": "output=False"
+     }
+    ]
+   },
+   {
+    "output": "OFF",
+    "steps": [
+     {
+      "line": 0,
+      "value": "previous=True · output=False"
+     },
+     {
+      "line": 1,
+      "value": "ran=False · count=0 · output=False"
+     },
+     {
+      "line": 2,
+      "value": "output=False"
+     }
+    ]
+   }
+  ]
+ },
+ "S06": {
+  "before": [
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "工具数=2"
+     },
+     {
+      "line": 1,
+      "value": "found=True · threshold=20"
+     },
+     {
+      "line": 2,
+      "value": "found=True"
+     }
+    ]
+   },
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "工具数=2"
+     },
+     {
+      "line": 1,
+      "value": "found=True · threshold=20"
+     },
+     {
+      "line": 2,
+      "value": "found=True"
+     }
+    ]
+   },
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "工具数=2"
+     },
+     {
+      "line": 1,
+      "value": "found=True · threshold=20"
+     },
+     {
+      "line": 2,
+      "value": "found=True"
+     }
+    ]
+   },
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "工具数=2"
+     },
+     {
+      "line": 1,
+      "value": "found=True · threshold=20"
+     },
+     {
+      "line": 2,
+      "value": "found=True"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "工具数=2"
+     },
+     {
+      "line": 1,
+      "value": "found=True · threshold=20"
+     },
+     {
+      "line": 2,
+      "value": "found=True"
+     }
+    ]
+   },
+   {
+    "output": "45",
+    "steps": [
+     {
+      "line": 0,
+      "value": "工具数=2"
+     },
+     {
+      "line": 1,
+      "value": "found=True · threshold=45"
+     },
+     {
+      "line": 2,
+      "value": "found=True"
+     }
+    ]
+   },
+   {
+    "output": "MISSING",
+    "steps": [
+     {
+      "line": 0,
+      "value": "工具数=2"
+     },
+     {
+      "line": 1,
+      "value": "found=False · threshold=0"
+     },
+     {
+      "line": 2,
+      "value": "found=False"
+     }
+    ]
+   },
+   {
+    "output": "MISSING",
+    "steps": [
+     {
+      "line": 0,
+      "value": "工具数=2"
+     },
+     {
+      "line": 1,
+      "value": "found=False · threshold=0"
+     },
+     {
+      "line": 2,
+      "value": "found=False"
+     }
+    ]
+   }
+  ]
+ },
+ "S07": {
+  "before": [
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Threshold=0"
+     },
+     {
+      "line": 1,
+      "value": "同一对象=True"
+     },
+     {
+      "line": 2,
+      "value": "valid=True"
+     },
+     {
+      "line": 3,
+      "value": "recipe.Threshold=20"
+     },
+     {
+      "line": 4,
+      "value": "valid=True"
+     }
+    ]
+   },
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Threshold=0"
+     },
+     {
+      "line": 1,
+      "value": "同一对象=True"
+     },
+     {
+      "line": 2,
+      "value": "valid=True"
+     },
+     {
+      "line": 3,
+      "value": "recipe.Threshold=20"
+     },
+     {
+      "line": 4,
+      "value": "valid=True"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Threshold=0"
+     },
+     {
+      "line": 1,
+      "value": "同一对象=True"
+     },
+     {
+      "line": 2,
+      "value": "valid=False"
+     },
+     {
+      "line": 3,
+      "value": "recipe.Threshold=0"
+     },
+     {
+      "line": 4,
+      "value": "valid=False"
+     }
+    ]
+   },
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Threshold=0"
+     },
+     {
+      "line": 1,
+      "value": "同一对象=True"
+     },
+     {
+      "line": 2,
+      "value": "valid=True"
+     },
+     {
+      "line": 3,
+      "value": "recipe.Threshold=20"
+     },
+     {
+      "line": 4,
+      "value": "valid=True"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Threshold=0"
+     },
+     {
+      "line": 1,
+      "value": "同一对象=True"
+     },
+     {
+      "line": 2,
+      "value": "valid=True"
+     },
+     {
+      "line": 3,
+      "value": "recipe.Threshold=20"
+     },
+     {
+      "line": 4,
+      "value": "valid=True"
+     }
+    ]
+   },
+   {
+    "output": "45",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Threshold=0"
+     },
+     {
+      "line": 1,
+      "value": "同一对象=True"
+     },
+     {
+      "line": 2,
+      "value": "valid=True"
+     },
+     {
+      "line": 3,
+      "value": "recipe.Threshold=45"
+     },
+     {
+      "line": 4,
+      "value": "valid=True"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Threshold=0"
+     },
+     {
+      "line": 1,
+      "value": "同一对象=True"
+     },
+     {
+      "line": 2,
+      "value": "valid=False"
+     },
+     {
+      "line": 3,
+      "value": "recipe.Threshold=0"
+     },
+     {
+      "line": 4,
+      "value": "valid=False"
+     }
+    ]
+   },
+   {
+    "output": "10",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Threshold=0"
+     },
+     {
+      "line": 1,
+      "value": "同一对象=True"
+     },
+     {
+      "line": 2,
+      "value": "valid=True"
+     },
+     {
+      "line": 3,
+      "value": "recipe.Threshold=10"
+     },
+     {
+      "line": 4,
+      "value": "valid=True"
+     }
+    ]
+   }
+  ]
+ },
+ "S08": {
+  "before": [
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "calls=0"
+     },
+     {
+      "line": 1,
+      "value": "calls=0"
+     },
+     {
+      "line": 2,
+      "value": "calls=1 · ok=True"
+     },
+     {
+      "line": 3,
+      "value": "calls=1"
+     }
+    ]
+   },
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "calls=0"
+     },
+     {
+      "line": 1,
+      "value": "calls=0"
+     },
+     {
+      "line": 2,
+      "value": "calls=1 · ok=True"
+     },
+     {
+      "line": 3,
+      "value": "calls=1"
+     }
+    ]
+   },
+   {
+    "output": "FAIL",
+    "steps": [
+     {
+      "line": 0,
+      "value": "calls=0"
+     },
+     {
+      "line": 1,
+      "value": "calls=0"
+     },
+     {
+      "line": 2,
+      "value": "calls=1 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "calls=1"
+     }
+    ]
+   },
+   {
+    "output": "FAIL",
+    "steps": [
+     {
+      "line": 0,
+      "value": "calls=0"
+     },
+     {
+      "line": 1,
+      "value": "calls=0"
+     },
+     {
+      "line": 2,
+      "value": "calls=1 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "calls=1"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "calls=0"
+     },
+     {
+      "line": 1,
+      "value": "calls=0"
+     },
+     {
+      "line": 2,
+      "value": "calls=1 · ok=True"
+     },
+     {
+      "line": 3,
+      "value": "calls=1"
+     }
+    ]
+   },
+   {
+    "output": "SKIP",
+    "steps": [
+     {
+      "line": 0,
+      "value": "calls=0"
+     },
+     {
+      "line": 1,
+      "value": "calls=0"
+     },
+     {
+      "line": 2,
+      "value": "calls=0 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "calls=0"
+     }
+    ]
+   },
+   {
+    "output": "FAIL",
+    "steps": [
+     {
+      "line": 0,
+      "value": "calls=0"
+     },
+     {
+      "line": 1,
+      "value": "calls=0"
+     },
+     {
+      "line": 2,
+      "value": "calls=1 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "calls=1"
+     }
+    ]
+   },
+   {
+    "output": "SKIP",
+    "steps": [
+     {
+      "line": 0,
+      "value": "calls=0"
+     },
+     {
+      "line": 1,
+      "value": "calls=0"
+     },
+     {
+      "line": 2,
+      "value": "calls=0 · ok=False"
+     },
+     {
+      "line": 3,
+      "value": "calls=0"
+     }
+    ]
+   }
+  ]
+ },
+ "S09": {
+  "before": [
+   {
+    "output": "0.93",
+    "steps": [
+     {
+      "line": 0,
+      "value": "count=1"
+     },
+     {
+      "line": 1,
+      "value": "usable=True"
+     },
+     {
+      "line": 2,
+      "value": "text=0.93"
+     },
+     {
+      "line": 3,
+      "value": "text=0.93"
+     }
+    ]
+   },
+   {
+    "output": "0.94",
+    "steps": [
+     {
+      "line": 0,
+      "value": "count=2"
+     },
+     {
+      "line": 1,
+      "value": "usable=True"
+     },
+     {
+      "line": 2,
+      "value": "text=0.94"
+     },
+     {
+      "line": 3,
+      "value": "text=0.94"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "count=0"
+     },
+     {
+      "line": 1,
+      "value": "usable=False"
+     },
+     {
+      "line": 2,
+      "value": "text=BLOCK"
+     },
+     {
+      "line": 3,
+      "value": "text=BLOCK"
+     }
+    ]
+   },
+   {
+    "output": "0.99",
+    "steps": [
+     {
+      "line": 0,
+      "value": "count=3"
+     },
+     {
+      "line": 1,
+      "value": "usable=True"
+     },
+     {
+      "line": 2,
+      "value": "text=0.99"
+     },
+     {
+      "line": 3,
+      "value": "text=0.99"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "0.93",
+    "steps": [
+     {
+      "line": 0,
+      "value": "count=1"
+     },
+     {
+      "line": 1,
+      "value": "usable=True"
+     },
+     {
+      "line": 2,
+      "value": "text=0.93"
+     },
+     {
+      "line": 3,
+      "value": "text=0.93"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "count=2"
+     },
+     {
+      "line": 1,
+      "value": "usable=False"
+     },
+     {
+      "line": 2,
+      "value": "text=BLOCK"
+     },
+     {
+      "line": 3,
+      "value": "text=BLOCK"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "count=0"
+     },
+     {
+      "line": 1,
+      "value": "usable=False"
+     },
+     {
+      "line": 2,
+      "value": "text=BLOCK"
+     },
+     {
+      "line": 3,
+      "value": "text=BLOCK"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "count=3"
+     },
+     {
+      "line": 1,
+      "value": "usable=False"
+     },
+     {
+      "line": 2,
+      "value": "text=BLOCK"
+     },
+     {
+      "line": 3,
+      "value": "text=BLOCK"
+     }
+    ]
+   }
+  ]
+ },
+ "S10": {
+  "before": [
+   {
+    "output": "255.0,146.0,0.0°",
+    "steps": [
+     {
+      "line": 0,
+      "value": "rad=0.000 · deg=0.00"
+     },
+     {
+      "line": 1,
+      "value": "xy=255.0,146.0"
+     },
+     {
+      "line": 2,
+      "value": "deg=0.0"
+     }
+    ]
+   },
+   {
+    "output": "255.0,146.0,0.5°",
+    "steps": [
+     {
+      "line": 0,
+      "value": "rad=0.524 · deg=0.52"
+     },
+     {
+      "line": 1,
+      "value": "xy=255.0,146.0"
+     },
+     {
+      "line": 2,
+      "value": "deg=0.5"
+     }
+    ]
+   },
+   {
+    "output": "100.0,50.0,-1.6°",
+    "steps": [
+     {
+      "line": 0,
+      "value": "rad=-1.571 · deg=-1.57"
+     },
+     {
+      "line": 1,
+      "value": "xy=100.0,50.0"
+     },
+     {
+      "line": 2,
+      "value": "deg=-1.6"
+     }
+    ]
+   },
+   {
+    "output": "30.0,20.0,3.1°",
+    "steps": [
+     {
+      "line": 0,
+      "value": "rad=3.142 · deg=3.14"
+     },
+     {
+      "line": 1,
+      "value": "xy=30.0,20.0"
+     },
+     {
+      "line": 2,
+      "value": "deg=3.1"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "255.0,146.0,0.0°",
+    "steps": [
+     {
+      "line": 0,
+      "value": "rad=0.000 · deg=0.00"
+     },
+     {
+      "line": 1,
+      "value": "xy=255.0,146.0"
+     },
+     {
+      "line": 2,
+      "value": "deg=0.0"
+     }
+    ]
+   },
+   {
+    "output": "255.0,146.0,30.0°",
+    "steps": [
+     {
+      "line": 0,
+      "value": "rad=0.524 · deg=30.00"
+     },
+     {
+      "line": 1,
+      "value": "xy=255.0,146.0"
+     },
+     {
+      "line": 2,
+      "value": "deg=30.0"
+     }
+    ]
+   },
+   {
+    "output": "100.0,50.0,-90.0°",
+    "steps": [
+     {
+      "line": 0,
+      "value": "rad=-1.571 · deg=-90.00"
+     },
+     {
+      "line": 1,
+      "value": "xy=100.0,50.0"
+     },
+     {
+      "line": 2,
+      "value": "deg=-90.0"
+     }
+    ]
+   },
+   {
+    "output": "30.0,20.0,180.0°",
+    "steps": [
+     {
+      "line": 0,
+      "value": "rad=3.142 · deg=180.00"
+     },
+     {
+      "line": 1,
+      "value": "xy=30.0,20.0"
+     },
+     {
+      "line": 2,
+      "value": "deg=180.0"
+     }
+    ]
+   }
+  ]
+ },
+ "S11": {
+  "before": [
+   {
+    "output": "35.50",
+    "steps": [
+     {
+      "line": 0,
+      "value": "present=True"
+     },
+     {
+      "line": 1,
+      "value": "request=81 · frame=81 · valid=True"
+     },
+     {
+      "line": 2,
+      "value": "提前结束=False"
+     },
+     {
+      "line": 3,
+      "value": "edge=35.5"
+     }
+    ]
+   },
+   {
+    "output": "35.50",
+    "steps": [
+     {
+      "line": 0,
+      "value": "present=True"
+     },
+     {
+      "line": 1,
+      "value": "request=82 · frame=81 · valid=True"
+     },
+     {
+      "line": 2,
+      "value": "提前结束=False"
+     },
+     {
+      "line": 3,
+      "value": "edge=35.5"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "present=False"
+     },
+     {
+      "line": 1,
+      "value": "request=83 · frame=83 · valid=False"
+     },
+     {
+      "line": 2,
+      "value": "提前结束=True"
+     }
+    ]
+   },
+   {
+    "output": "37.10",
+    "steps": [
+     {
+      "line": 0,
+      "value": "present=True"
+     },
+     {
+      "line": 1,
+      "value": "request=84 · frame=85 · valid=True"
+     },
+     {
+      "line": 2,
+      "value": "提前结束=False"
+     },
+     {
+      "line": 3,
+      "value": "edge=37.1"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "35.50",
+    "steps": [
+     {
+      "line": 0,
+      "value": "present=True"
+     },
+     {
+      "line": 1,
+      "value": "request=81 · frame=81 · valid=True"
+     },
+     {
+      "line": 2,
+      "value": "提前结束=False"
+     },
+     {
+      "line": 3,
+      "value": "edge=35.5"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "present=True"
+     },
+     {
+      "line": 1,
+      "value": "request=82 · frame=81 · valid=False"
+     },
+     {
+      "line": 2,
+      "value": "提前结束=True"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "present=False"
+     },
+     {
+      "line": 1,
+      "value": "request=83 · frame=83 · valid=False"
+     },
+     {
+      "line": 2,
+      "value": "提前结束=True"
+     }
+    ]
+   },
+   {
+    "output": "BLOCK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "present=True"
+     },
+     {
+      "line": 1,
+      "value": "request=84 · frame=85 · valid=False"
+     },
+     {
+      "line": 2,
+      "value": "提前结束=True"
+     }
+    ]
+   }
+  ]
+ },
+ "S12": {
+  "before": [
+   {
+    "output": "1",
+    "steps": [
+     {
+      "line": 0,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 4,
+      "value": "ng=1"
+     }
+    ]
+   },
+   {
+    "output": "0",
+    "steps": [
+     {
+      "line": 0,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=0"
+     },
+     {
+      "line": 4,
+      "value": "ng=0"
+     }
+    ]
+   },
+   {
+    "output": "0",
+    "steps": [
+     {
+      "line": 0,
+      "value": "ng=0"
+     },
+     {
+      "line": 4,
+      "value": "ng=0"
+     }
+    ]
+   },
+   {
+    "output": "2",
+    "steps": [
+     {
+      "line": 0,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "ng=2"
+     },
+     {
+      "line": 4,
+      "value": "ng=2"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "1",
+    "steps": [
+     {
+      "line": 0,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=3 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 4,
+      "value": "ng=1"
+     }
+    ]
+   },
+   {
+    "output": "1",
+    "steps": [
+     {
+      "line": 0,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=3 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 4,
+      "value": "ng=1"
+     }
+    ]
+   },
+   {
+    "output": "0",
+    "steps": [
+     {
+      "line": 0,
+      "value": "ng=0"
+     },
+     {
+      "line": 4,
+      "value": "ng=0"
+     }
+    ]
+   },
+   {
+    "output": "3",
+    "steps": [
+     {
+      "line": 0,
+      "value": "ng=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "ng=1"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "ng=2"
+     },
+     {
+      "line": 1,
+      "value": "i=3 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "ng=3"
+     },
+     {
+      "line": 4,
+      "value": "ng=3"
+     }
+    ]
+   }
+  ]
+ },
+ "S13": {
+  "before": [
+   {
+    "output": "NONE",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Count=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[]"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[]"
+     },
+     {
+      "line": 4,
+      "value": "Count=0"
+     }
+    ]
+   },
+   {
+    "output": "0,2",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Count=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[0]"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[0]"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[0,2]"
+     },
+     {
+      "line": 1,
+      "value": "i=3 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[0,2]"
+     },
+     {
+      "line": 4,
+      "value": "Count=2"
+     }
+    ]
+   },
+   {
+    "output": "0",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Count=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[0]"
+     },
+     {
+      "line": 4,
+      "value": "Count=1"
+     }
+    ]
+   },
+   {
+    "output": "1,3",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Count=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[]"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[1]"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[1]"
+     },
+     {
+      "line": 1,
+      "value": "i=3 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[1,3]"
+     },
+     {
+      "line": 4,
+      "value": "Count=2"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "NONE",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Count=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[]"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[]"
+     },
+     {
+      "line": 4,
+      "value": "Count=0"
+     }
+    ]
+   },
+   {
+    "output": "1,3",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Count=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[1]"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[1]"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[1,3]"
+     },
+     {
+      "line": 1,
+      "value": "i=3 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[1,3]"
+     },
+     {
+      "line": 4,
+      "value": "Count=2"
+     }
+    ]
+   },
+   {
+    "output": "1",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Count=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[1]"
+     },
+     {
+      "line": 4,
+      "value": "Count=1"
+     }
+    ]
+   },
+   {
+    "output": "2,4",
+    "steps": [
+     {
+      "line": 0,
+      "value": "Count=0"
+     },
+     {
+      "line": 1,
+      "value": "i=0 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[]"
+     },
+     {
+      "line": 1,
+      "value": "i=1 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[2]"
+     },
+     {
+      "line": 1,
+      "value": "i=2 · ok[i]=True"
+     },
+     {
+      "line": 2,
+      "value": "清单=[2]"
+     },
+     {
+      "line": 1,
+      "value": "i=3 · ok[i]=False"
+     },
+     {
+      "line": 2,
+      "value": "清单=[2,4]"
+     },
+     {
+      "line": 4,
+      "value": "Count=2"
+     }
+    ]
+   }
+  ]
+ },
+ "S14": {
+  "before": [
+   {
+    "output": "5.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "dx=5"
+     },
+     {
+      "line": 1,
+      "value": "dy=0"
+     },
+     {
+      "line": 2,
+      "value": "distance=5.00 mm"
+     },
+     {
+      "line": 3,
+      "value": "distance=5.00 mm"
+     }
+    ]
+   },
+   {
+    "output": "3.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "dx=3"
+     },
+     {
+      "line": 1,
+      "value": "dy=4"
+     },
+     {
+      "line": 2,
+      "value": "distance=3.00 mm"
+     },
+     {
+      "line": 3,
+      "value": "distance=3.00 mm"
+     }
+    ]
+   },
+   {
+    "output": "0.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "dx=0"
+     },
+     {
+      "line": 1,
+      "value": "dy=6"
+     },
+     {
+      "line": 2,
+      "value": "distance=0.00 mm"
+     },
+     {
+      "line": 3,
+      "value": "distance=0.00 mm"
+     }
+    ]
+   },
+   {
+    "output": "3.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "dx=-3"
+     },
+     {
+      "line": 1,
+      "value": "dy=-4"
+     },
+     {
+      "line": 2,
+      "value": "distance=3.00 mm"
+     },
+     {
+      "line": 3,
+      "value": "distance=3.00 mm"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "5.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "dx=5"
+     },
+     {
+      "line": 1,
+      "value": "dy=0"
+     },
+     {
+      "line": 2,
+      "value": "distance=5.00 mm"
+     },
+     {
+      "line": 3,
+      "value": "distance=5.00 mm"
+     }
+    ]
+   },
+   {
+    "output": "5.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "dx=3"
+     },
+     {
+      "line": 1,
+      "value": "dy=4"
+     },
+     {
+      "line": 2,
+      "value": "distance=5.00 mm"
+     },
+     {
+      "line": 3,
+      "value": "distance=5.00 mm"
+     }
+    ]
+   },
+   {
+    "output": "6.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "dx=0"
+     },
+     {
+      "line": 1,
+      "value": "dy=6"
+     },
+     {
+      "line": 2,
+      "value": "distance=6.00 mm"
+     },
+     {
+      "line": 3,
+      "value": "distance=6.00 mm"
+     }
+    ]
+   },
+   {
+    "output": "5.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "dx=-3"
+     },
+     {
+      "line": 1,
+      "value": "dy=-4"
+     },
+     {
+      "line": 2,
+      "value": "distance=5.00 mm"
+     },
+     {
+      "line": 3,
+      "value": "distance=5.00 mm"
+     }
+    ]
+   }
+  ]
+ },
+ "S15": {
+  "before": [
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "范围=9.5～10.5"
+     },
+     {
+      "line": 1,
+      "value": "下限=9.5 · 上限=10.5"
+     },
+     {
+      "line": 2,
+      "value": "first=True"
+     },
+     {
+      "line": 3,
+      "value": "second=True"
+     },
+     {
+      "line": 4,
+      "value": "first=True · second=True"
+     }
+    ]
+   },
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "范围=9.5～10.5"
+     },
+     {
+      "line": 1,
+      "value": "下限=9.5 · 上限=10.5"
+     },
+     {
+      "line": 2,
+      "value": "first=True"
+     },
+     {
+      "line": 3,
+      "value": "second=True"
+     },
+     {
+      "line": 4,
+      "value": "first=True · second=True"
+     }
+    ]
+   },
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "范围=9.5～10.5"
+     },
+     {
+      "line": 1,
+      "value": "下限=9.5 · 上限=10.5"
+     },
+     {
+      "line": 2,
+      "value": "first=True"
+     },
+     {
+      "line": 3,
+      "value": "second=True"
+     },
+     {
+      "line": 4,
+      "value": "first=True · second=True"
+     }
+    ]
+   },
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "范围=9.5～10.5"
+     },
+     {
+      "line": 1,
+      "value": "下限=9.5 · 上限=10.5"
+     },
+     {
+      "line": 2,
+      "value": "first=True"
+     },
+     {
+      "line": 3,
+      "value": "second=True"
+     },
+     {
+      "line": 4,
+      "value": "first=True · second=True"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "范围=9.5～10.5"
+     },
+     {
+      "line": 1,
+      "value": "下限=9.5 · 上限=10.5"
+     },
+     {
+      "line": 2,
+      "value": "first=True"
+     },
+     {
+      "line": 3,
+      "value": "second=True"
+     },
+     {
+      "line": 4,
+      "value": "first=True · second=True"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "范围=9.5～10.5"
+     },
+     {
+      "line": 1,
+      "value": "下限=9.5 · 上限=10.5"
+     },
+     {
+      "line": 2,
+      "value": "first=False"
+     },
+     {
+      "line": 3,
+      "value": "second=True"
+     },
+     {
+      "line": 4,
+      "value": "first=False · second=True"
+     }
+    ]
+   },
+   {
+    "output": "OK",
+    "steps": [
+     {
+      "line": 0,
+      "value": "范围=9.5～10.5"
+     },
+     {
+      "line": 1,
+      "value": "下限=9.5 · 上限=10.5"
+     },
+     {
+      "line": 2,
+      "value": "first=True"
+     },
+     {
+      "line": 3,
+      "value": "second=True"
+     },
+     {
+      "line": 4,
+      "value": "first=True · second=True"
+     }
+    ]
+   },
+   {
+    "output": "NG",
+    "steps": [
+     {
+      "line": 0,
+      "value": "范围=9.5～10.5"
+     },
+     {
+      "line": 1,
+      "value": "下限=9.5 · 上限=10.5"
+     },
+     {
+      "line": 2,
+      "value": "first=True"
+     },
+     {
+      "line": 3,
+      "value": "second=False"
+     },
+     {
+      "line": 4,
+      "value": "first=True · second=False"
+     }
+    ]
+   }
+  ]
+ },
+ "S16": {
+  "before": [
+   {
+    "output": "OK,10.20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "state=OK"
+     },
+     {
+      "line": 1,
+      "value": "value=[10.20]"
+     },
+     {
+      "line": 2,
+      "value": "text=OK,10.20"
+     },
+     {
+      "line": 3,
+      "value": "text=OK,10.20"
+     }
+    ]
+   },
+   {
+    "output": "NG,",
+    "steps": [
+     {
+      "line": 0,
+      "value": "state=NG"
+     },
+     {
+      "line": 1,
+      "value": "value=[]"
+     },
+     {
+      "line": 2,
+      "value": "text=NG,"
+     },
+     {
+      "line": 3,
+      "value": "text=NG,"
+     }
+    ]
+   },
+   {
+    "output": "NG,11.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "state=NG"
+     },
+     {
+      "line": 1,
+      "value": "value=[11.00]"
+     },
+     {
+      "line": 2,
+      "value": "text=NG,11.00"
+     },
+     {
+      "line": 3,
+      "value": "text=NG,11.00"
+     }
+    ]
+   },
+   {
+    "output": "NG,",
+    "steps": [
+     {
+      "line": 0,
+      "value": "state=NG"
+     },
+     {
+      "line": 1,
+      "value": "value=[]"
+     },
+     {
+      "line": 2,
+      "value": "text=NG,"
+     },
+     {
+      "line": 3,
+      "value": "text=NG,"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "output": "101,OK,10.20",
+    "steps": [
+     {
+      "line": 0,
+      "value": "state=OK"
+     },
+     {
+      "line": 1,
+      "value": "value=[10.20]"
+     },
+     {
+      "line": 2,
+      "value": "text=101,OK,10.20"
+     },
+     {
+      "line": 3,
+      "value": "text=101,OK,10.20"
+     }
+    ]
+   },
+   {
+    "output": "102,NG,",
+    "steps": [
+     {
+      "line": 0,
+      "value": "state=NG"
+     },
+     {
+      "line": 1,
+      "value": "value=[]"
+     },
+     {
+      "line": 2,
+      "value": "text=102,NG,"
+     },
+     {
+      "line": 3,
+      "value": "text=102,NG,"
+     }
+    ]
+   },
+   {
+    "output": "103,NG,11.00",
+    "steps": [
+     {
+      "line": 0,
+      "value": "state=NG"
+     },
+     {
+      "line": 1,
+      "value": "value=[11.00]"
+     },
+     {
+      "line": 2,
+      "value": "text=103,NG,11.00"
+     },
+     {
+      "line": 3,
+      "value": "text=103,NG,11.00"
+     }
+    ]
+   },
+   {
+    "output": "104,NG,",
+    "steps": [
+     {
+      "line": 0,
+      "value": "state=NG"
+     },
+     {
+      "line": 1,
+      "value": "value=[]"
+     },
+     {
+      "line": 2,
+      "value": "text=104,NG,"
+     },
+     {
+      "line": 3,
+      "value": "text=104,NG,"
+     }
+    ]
+   }
+  ]
+ }
+}
