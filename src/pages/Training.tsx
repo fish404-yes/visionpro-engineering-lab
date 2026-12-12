@@ -47,6 +47,7 @@ export default function Training() {
       <Link className="button button-primary" to={'/scripts/' + target}>{next ? '进入练习' : '从头复练'} <ArrowRight size={16}/></Link>
     </div>
     <LocalKit id={target}/>
+    <Link className="text-link" to="/lab/caliper">把 S04～S11 串起来 · 原生卡尺脚本实战 <ArrowRight size={16}/></Link>
     <details className="train-note">
       <summary>四周练习路线与自评 · 已导入 {checks.filter(k => k.startsWith('local-S')).length}/16 份本地结果</summary>
       <ol className="train-weeks">
@@ -244,6 +245,7 @@ function Practice({ id, task, checks }: { id: string; task: ScriptTask; checks: 
       <p>{tip}</p>
     </aside>}
     <LocalKit id={id}/>
+    {id >= 'S04' && id <= 'S11' && <Link className="text-link" to="/lab/caliper">在原生卡尺脚本里练一遍 <ArrowRight size={16}/></Link>}
     <details className="train-note"><summary>迁移到 VP · 拆解第 {task.lesson} 课的工程脚本</summary>
       <p>对照数据来源、代码和输出。以下沿用原课的验证说明。公司封装层的入口和端子需依据实际工程确认。</p>
       <Link className="text-link" to={'/lessons/' + task.lesson + '?section=setup'}>查看工具配置与原始资料</Link>

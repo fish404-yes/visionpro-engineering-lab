@@ -9,6 +9,7 @@ import { Curriculum, OfficialSources, Unavailable } from './pages/Directory';
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const Cases = lazy(() => import('./pages/Cases'));
 const Training = lazy(() => import('./pages/Training'));
+const NativeCaliper = lazy(() => import('./pages/NativeCaliper'));
 const Assembly = lazy(() => import('./pages/Assembly'));
 const PickLab = lazy(() => import('./pages/PickLab'));
 
@@ -23,6 +24,7 @@ function currentPage(path: string) {
   if (path === '/curriculum') return '课程目录';
   if (path.startsWith('/cases')) return '2D 案例跟练';
   if (path.startsWith('/scripts')) return 'C# 脚本训练室';
+  if (path === '/lab/caliper') return '原生卡尺脚本';
   if (path.startsWith('/assembly')) return '流程搭建与排故';
   if (path === '/lab/single-pick') return '单点抓取实验';
   if (path === '/sources') return '官方资料';
@@ -76,6 +78,7 @@ export function App() {
             <Route path="/lessons/:id" element={<LessonPage />} />
             <Route path="/cases/:id?" element={<Cases />} />
             <Route path="/scripts/:id?" element={<Training />} />
+            <Route path="/lab/caliper" element={<NativeCaliper />} />
             <Route path="/assembly/:id?" element={<Assembly />} />
             <Route path="/lab/single-pick" element={<PickLab />} />
             <Route path="/sources" element={<OfficialSources />} />

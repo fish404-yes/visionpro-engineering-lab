@@ -83,6 +83,7 @@ function Lesson({ id }: { id: PublishedId }) {
         {id !== '06' && !scriptOnly && <nav className="quick-jumps" aria-label="快速学习">
           {id === '02' ? <Link className="button button-small button-primary" to="?section=first-script">试写第一个脚本</Link>
             : <Link className="button button-small button-primary" to="?section=exercise">{lesson.exercise.simulator ? '先做实验' : '先看任务'}</Link>}
+          {['02', '03', '04'].includes(id) && <Link className="button button-small" to="/lab/caliper">原生卡尺脚本</Link>}
           {isCase(id) && <Link className="button button-small" to={'/cases/' + id}>2D 排故跟练</Link>}
           <Link className="button button-small" to="?section=setup">跟着配置</Link>
           <Link className="button button-small" to="?section=code">读 C#</Link>

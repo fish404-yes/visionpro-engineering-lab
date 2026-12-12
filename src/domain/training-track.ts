@@ -3,7 +3,7 @@ export const stages = ['观察', '单步', '跟着敲', '改功能', '自测'];
 export const flows = ['measure', 'marks', 'batch'] as const;
 
 export function isCredit(value: unknown): value is string {
-  return typeof value === 'string' && /^(S(0[1-9]|1[0-6])-[0-4]|flow-(measure|marks|batch)|local-(S(0[1-9]|1[0-6])|Final))$/.test(value);
+  return typeof value === 'string' && /^(S(0[1-9]|1[0-6])-[0-4]|flow-(measure|marks|batch)|local-(S(0[1-9]|1[0-6])|Final)|vp-(contrast|wiring|edit-[0-5]|case-[0-7]))$/.test(value);
 }
 
 export function localReport(input: unknown) {

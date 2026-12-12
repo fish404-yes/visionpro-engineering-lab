@@ -81,6 +81,7 @@ export function Workbench() {
         <Link to={practice.next ? '/scripts/' + practice.next : '/scripts'}>
           {practice.review.length ? '复练错题' : practice.next ? '今日练习' : '全部通过'} {practice.next} <ArrowRight size={14}/>
         </Link>
+        <Link to="/lab/caliper">原生卡尺脚本 <span>{progress.trainingChecks.filter(k => k.startsWith('vp-')).length}/16</span></Link>
         <Link to="/assembly">流程搭建与排故 <ArrowRight size={14}/></Link>
       </nav>
       <div className="resume-row">

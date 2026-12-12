@@ -4,6 +4,14 @@
 
 [打开学习工作台](https://fish404-yes.github.io/visionpro-engineering-lab/)
 
+## 从纯 C# 过渡到 ToolBlock 高级脚本
+
+打开[原生卡尺脚本实战](https://fish404-yes.github.io/visionpro-engineering-lab/#/lab/caliper)，先调出弱边，核对端子与实例，修复六处代码，再用八个工况分辨工具缓存、块输出与接收端。16 项网页进度随学习记录合并。
+
+[下载 QuickBuild 复验包](https://fish404-yes.github.io/visionpro-engineering-lab/visionpro/native-caliper.zip) 后，按[操作说明](docs/native-caliper.md)在独立工程里检查。浏览器采用理想灰度阶跃和预设工况，不调用 VisionPro。原生脚本由第 02、04 课同源代码组合，保留目标版本模板的其他成员。脚本通过 Roslyn 语法检查，未在目标 SDK 编译或运行。包内 Receipt 是可单独运行的 .NET 10 接收端测试。
+
+维护者在项目根目录执行 `node scripts/build-native.mjs` 可重新生成复验包。需要 Node 24 及 .NET 10 SDK。打包前检查语法，打包后运行独立接收端测试。
+
 ## C# 脚本训练室
 
 从 [S01 保存分数](https://fish404-yes.github.io/visionpro-engineering-lab/#/scripts/S01) 起步，或先试 [S12 漏掉第四件](https://fish404-yes.github.io/visionpro-engineering-lab/#/scripts/S12)。在 [16 题目录](https://fish404-yes.github.io/visionpro-engineering-lab/#/scripts) 可以查看待复练步骤、本地自测记录和四周路线。
