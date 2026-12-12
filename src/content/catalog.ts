@@ -1,4 +1,4 @@
-export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15'] as const;
+export const publishedIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16'] as const;
 export type PublishedId = typeof publishedIds[number];
 
 export const isPublished = (id: string): id is PublishedId =>
@@ -123,6 +123,11 @@ export const lessonOverview: Record<PublishedId, { summary: string; minutes: num
     summary: '用当前工件位姿更新产品 ROI，把测量结果绑回采集帧，并拦截定位失败、旧图和旧位姿。',
     minutes: 45,
     topics: ['循环检测', 'Product ROI', '帧号校验'],
+  },
+  '16': {
+    summary: '用四电芯激光轮廓扫描对齐灰度和高度图，将原始索引与高度码换算成毫米并排除无效点。',
+    minutes: 45,
+    topics: ['激光轮廓扫描', '灰度与高度对齐', '毫米坐标'],
   },
 };
 

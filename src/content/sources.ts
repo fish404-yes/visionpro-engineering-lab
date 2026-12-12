@@ -161,6 +161,28 @@ export const sources = {
     '获取拟合圆的副本。'),
   rotation: sdk('CogTransform2DLinear.Rotation', 'P_Cognex_VisionPro_CogTransform2DLinear_Rotation',
     '该仿射变换的旋转属性使用弧度。'),
+  laserDisplacementReference: {
+    title: 'DS1000 Series Displacement Sensors Technical Reference',
+    url: 'https://docs.cognex.com/vpro_0x091700/support/EN/DS1000Reference.pdf#page=11',
+    version: 'DS1000 · Technical Reference',
+    note: '以 DS1000 为例说明轮廓形成、标定后的原始码与高度图显示。',
+  },
+  laserDisplacementGuide: {
+    title: 'Cognex Displacement Sensors · Range Images',
+    url: 'https://docs.cognex.com/vpro_0x091400/support/EN/DS1000Guide.pdf#page=42',
+    version: 'VisionPro 9.20 · DS1000',
+    note: '核对高度图里的缺测点与显示方式，具体编码按本机型说明验收。',
+  },
+  rangeImage: sdk('CogImage16Range', 'T_Cognex_VisionPro_CogImage16Range',
+    '高度数据、有效像素掩膜及二维和三维坐标信息。'),
+  rangeAllocated: sdk('CogImage16Range.Allocated', 'P_Cognex_VisionPro_CogImage16Range_Allocated',
+    '确认高度图对象已经具有像素数据。'),
+  rangePixel: sdk('CogImage16Range.GetPixel', 'M_Cognex_VisionPro_CogImage16Range_GetPixel',
+    '通过整数像素索引读取有效掩膜和 ushort 原始高度码。'),
+  rangeMap3D: sdk('CogImage16Range.MapPoint3DFrom2D', 'M_Cognex_VisionPro_CogImage16Range_MapPoint3DFrom2D',
+    '将二维点映到指定的三维空间，使用可见掩膜与体素中心高度。'),
+  rangeVector2: sdk('Cog3DVect2 构造函数', 'M_Cognex_VisionPro3D_Cog3DVect2__ctor',
+    '用两个 double 创建连续坐标中的二维点。'),
 } as const;
 
 export type SourceId = keyof typeof sources;

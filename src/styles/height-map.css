@@ -1,0 +1,37 @@
+.height-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; }
+.height-images, .height-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.height-image { position: relative; background: #273b50; }
+.height-image canvas { position: absolute; width: 100%; height: 100%; image-rendering: pixelated; }
+.height-overlay { position: relative; display: block; width: 100%; height: auto; cursor: crosshair; }
+.height-overlay text {
+  text-anchor: middle;
+  fill: #fff;
+  stroke: #182431;
+  stroke-width: 1.1;
+  paint-order: stroke;
+  font: 700 6px var(--mono);
+  pointer-events: none;
+}
+.height-crosshair { fill: none; stroke: #fff; stroke-width: .6; filter: drop-shadow(0 0 .6px #000); pointer-events: none; }
+.height-crosshair circle { stroke: #ffef86; }
+.height-indices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.height-indices label { display: grid; gap: 2px; color: var(--body); font-size: 13px; }
+.height-indices label span { display: flex; justify-content: space-between; }
+.height-indices input { width: 100%; margin: 0; accent-color: var(--blue); }
+.height-calibration { min-width: 0; margin: 0; padding: 7px 9px 9px; border: 1px solid var(--line); border-radius: 6px; }
+.height-calibration legend { font-size: 13px; font-weight: 700; }
+.height-calibration .inspection-caption { padding-inline: 0; }
+.height-scales { display: flex; flex-wrap: wrap; gap: 8px; }
+.height-sample h4 { justify-content: space-between; }
+.height-sample h4 span { color: var(--muted); font-weight: 500; }
+.height-sample .inspection-decision { margin: 7px 9px 9px; }
+@media (max-width: 600px) {
+  .height-readout { grid-template-columns: minmax(0, 1fr); }
+  .height-sample { order: -1; }
+}
+@media (max-width: 400px) {
+  .height-images figcaption { display: grid; gap: 2px; padding-inline: 8px; }
+  .height-images figcaption code { margin-left: 0; white-space: nowrap; }
+  .height-overlay text { font-size: 8px; }
+  .height-scales .inspection-select { width: auto; }
+}
