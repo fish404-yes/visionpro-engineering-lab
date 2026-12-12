@@ -4,6 +4,14 @@
 
 [打开学习工作台](https://fish404-yes.github.io/visionpro-engineering-lab/)
 
+## 快速上手
+
+1. 先做[第 06 课跟练](https://fish404-yes.github.io/visionpro-engineering-lab/#/lessons/06?step=observe)。观察产品坐标跟随、完成三处接线、练习五条 C# 语句，最后换工件做两次定位和一次漏检验证。可跳转任一步，八个操作通过项随学习记录合并。
+2. 试试[第一个 ToolBlock 脚本](https://fish404-yes.github.io/visionpro-engineering-lab/#/lessons/02?section=first-script)。切换四帧，修改分数下限，展开原生高级脚本并逐行查看。操作只针对独立练习块。
+3. 用 [ScoreCheck.cs](public/visionpro/ScoreCheck.cs) 替换 C# 控制台项目的 Program.cs，先运行，再按 TODO 修改一次分数判断。原配方预期 5/6，调整到正确边界后应为 6/6。该程序只使用 .NET。
+
+网页的单句检查器只识别题目约定的 C# 写法，按示例数据计算预期行为，不编译输入或运行 VisionPro。浏览器保留通过记录，输入内容不写入备份。第 01–17 课均提供现场问题、迁移提示及直达配置、代码、练习或自测的入口。
+
 ## 第一阶段
 
 - 学习工作台、22 课导航、7 个工业项目的目录。
@@ -51,6 +59,7 @@ npm run test:e2e
 ## 扩展课程
 
 - `src/content/catalog.ts` 维护课程目录和已开放课程摘要。
+- `src/content/quick-start.ts` 定义快速入口和跟练，`src/content/first-script.ts` 保存入门脚本，`src/domain/quick-script.ts` 处理指定语句的样例验证。
 - `src/content/lesson-*.ts` 保存独立课程数据。课程正文在 `src/content/lessons.ts` 注册，目录里的预告只需保留课号和标题。
 - `src/content/sources.ts` 维护官方资料、版本与核对点。课程通过引用 ID 选择内容。
 - `src/pages/`、`src/components/` 渲染工作台、课程和实验，`src/styles/` 使用共享主题变量。

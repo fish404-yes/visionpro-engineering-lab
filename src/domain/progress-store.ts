@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { PublishedId } from '../content/catalog';
+import type { GuideId } from '../content/quick-start';
 import type { ExerciseId } from './pick';
 import { emptyLessonRecord, emptyProgress, mergeProgress, parseProgress, progressKey, type Progress } from './progress';
 
@@ -86,6 +87,11 @@ export function recordQuiz(id: PublishedId, correct: number, total: number) {
 
 export function recordExercise(id: ExerciseId) {
   update((progress) => ({ ...progress, labChecks: [...new Set([...progress.labChecks, id])] }));
+}
+
+export function recordGuideCheck(id: GuideId) {
+  if (snapshot.progress.guideChecks.includes(id)) return;
+  update((progress) => ({ ...progress, guideChecks: [...new Set([...progress.guideChecks, id])] }));
 }
 
 export function importProgress(imported: Progress) {

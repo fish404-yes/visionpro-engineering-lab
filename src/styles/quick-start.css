@@ -1,0 +1,72 @@
+.quick-heading .lesson-question { font-size: 17px; color: var(--ink); font-weight: 650; }
+.quick-heading .vm-bridge { color: var(--body); font-size: 14px; max-width: 840px; margin-top: 7px; }
+.quick-jumps { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 15px; }
+.full-lesson { margin: 20px 0 24px; font-size: 13px; gap: 10px 20px; }
+.full-lesson strong { font-size: 16px; }
+.code-drill { margin: 0 0 12px; font-size: 13px; }
+.quick-heading { padding-bottom: 19px; margin-bottom: 18px; }
+.quick-heading > .text-link { margin-bottom: 12px; }
+.quick-heading .lesson-meta { margin-bottom: 8px; }
+.quick-heading h1 { font-size: clamp(26px, 2.7vw, 35px); }
+.start-hero .hero-text small { display: block; margin-top: 14px; color: var(--muted); font-size: 12px; }
+.start-hero .hero-visual { background: #11263b; }
+.guide-drawing { display: block; width: 100%; height: auto; background: #11263b; }
+.start-hero .guide-drawing { max-height: 334px; }
+.resume-row a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 13px;
+  color: var(--muted);
+}
+.resume-row strong { color: var(--ink); }
+.resume-row b, .resume-row a:hover strong { color: var(--blue); }
+.resume-row b { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
+.study-paths { grid-template-rows: auto 1fr; align-items: start; }
+.study-paths > section:first-child { grid-row: span 2; }
+.short-path { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.short-path a { display: flex; gap: 10px; align-items: center; padding: 12px 14px; font-size: 13px; font-weight: 620; }
+.short-path a:hover { background: var(--hover); color: var(--blue); }
+.short-path a + a { border-top: 1px solid var(--line); }
+.short-path span { font: 650 13px var(--mono); color: var(--blue); }
+.short-path svg { margin-left: auto; color: var(--muted); }
+.first-script { max-width: 930px; }
+.first-lab { border: 1px solid var(--line-strong); background: var(--surface); margin: 14px 0 10px; padding: 18px; border-radius: var(--radius); }
+.first-controls { display: flex; gap: 7px; flex-wrap: wrap; }
+.first-controls button[aria-pressed="true"] { border-color: var(--blue); color: var(--blue-strong); background: var(--blue-bg); }
+.first-io { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: 16px; }
+.first-io > div { display: grid; gap: 7px; padding: 12px; color: var(--body); background: var(--subtle); border-radius: 5px; font-size: 13px; }
+.first-io code { font: 650 15px var(--mono); }
+.first-io .pass { background: var(--good-bg); color: var(--good); }
+.first-io .reject { background: var(--warning-bg); color: var(--warning); }
+.first-lab label { display: flex; gap: 12px; align-items: center; font-weight: 650; }
+.first-lab input { min-width: 0; flex: 1; max-width: 260px; accent-color: var(--button-blue); }
+.first-condition { display: block; margin-block: 14px 9px; padding: 12px 15px; border-radius: 5px; font: 14px/1.7 var(--mono); color: #9af0d3; background: #11263b; overflow-wrap: anywhere; }
+.first-native { margin-top: 17px; }
+.first-native ol { font-size: 14px; line-height: 1.8; padding-left: 20px; margin-block: 8px 12px; overflow-wrap: anywhere; }
+.first-native .code-scope { overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .first-io { grid-template-columns: 1fr; gap: 4px; }
+  .first-io > div { display: flex; justify-content: space-between; padding: 9px; flex-wrap: wrap; font-size: 12px; }
+  .first-io code { font-size: 13px; }
+  .first-lab { padding: 12px; }
+  .first-controls { display: grid; grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 610px) {
+  .study-paths { grid-template-rows: auto; }
+  .study-paths > section:first-child { grid-row: auto; }
+  .study-paths > section[aria-labelledby="short-path-title"] { grid-row: 1; }
+  .start-hero .guide-drawing { max-height: 216px; }
+  .start-hero .hero-actions { margin-top: 15px; gap: 8px; }
+  .start-hero .hero-actions .button { padding-inline: 11px; }
+  .resume-row a { gap: 7px; }
+  .resume-row span { display: none; }
+  .quick-heading { margin-bottom: 12px; padding-bottom: 13px; }
+  .quick-heading > .text-link { margin-bottom: 9px; }
+  .quick-jumps { gap: 6px; margin-top: 11px; }
+  .quick-jumps .button { padding-inline: 9px; }
+  .full-lesson { gap: 10px 16px; }
+  .full-lesson strong { flex-basis: 100%; }
+}

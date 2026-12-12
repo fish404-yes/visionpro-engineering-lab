@@ -97,5 +97,6 @@ export const lesson06: LessonContent = {
     },
   ],
   sources: ['pose', 'fixturingGuide', 'fixtureEdit', 'fixtureInput', 'fixtureRunParams', 'fixtureTransform', 'fixtureSpaceName', 'fixtureSpaceToOutput',
-    'fixtureExecute', 'fixtureOutput', 'coordinateSpaceNames', 'imageGetTransform', 'transformMapPoint', 'roiSpaceName', 'roiRectGeometry', 'caliperRegion'],
+    'fixtureExecute', 'fixtureOutput', 'coordinateSpaceNames', 'imageGetTransform', 'transformMapPoint', 'roiSpaceName', 'roiRectGeometry', 'caliperRegion',
+    'pmalignScore', 'contrast', 'terminal', 'groupRun'],
 };

@@ -1,6 +1,7 @@
-import { BookOpen, ChevronDown, CircleCheck, Crosshair, FileText, LayoutGrid, X } from 'lucide-react';
+import { BookOpen, ChevronDown, CircleCheck, Crosshair, FileText, LayoutGrid, ScanLine, X } from 'lucide-react';
 import type { RefObject } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { guideIds, guideUrl } from '../content/quick-start';
 import { courseGroups, isPublished } from '../content/catalog';
 import { useProgress } from '../domain/progress-store';
 
@@ -28,6 +29,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <>
       <nav className="sidebar-scroll" aria-label="课程导航">
         <div className="nav-main">
+          <Link to={guideUrl(guideIds.find((id) => !progress.guideChecks.includes(id)) ?? 'observe')} onClick={onNavigate}>
+            <ScanLine size={18} strokeWidth={1.8} aria-hidden="true" /> VP 快速上手
+          </Link>
           {mainNav.map(({ link, label, icon: Icon }) => (
             <NavLink key={link} to={link} end onClick={onNavigate}>
               <Icon size={18} strokeWidth={1.8} aria-hidden="true" /> {label}

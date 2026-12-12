@@ -89,5 +89,5 @@ export const lesson02: LessonContent = {
     { prompt: '原生高级脚本的 GroupRun 返回 true，意味着什么？', choices: ['输出端子已验收', '允许 VisionPro 进行默认的工具块执行', '视觉判定一定合格'], answer: 1, explanation: '返回值控制默认调度。业务判定与运行状态分别输出。' },
     { prompt: '切换到公司封装软件的脚本编辑器时，先核对什么？', choices: ['将所有入口函数改成同一个名字', '把原生脚本类直接作为封装入口', '目标软件实际提供的入口模板、对象访问方式和端子契约'], answer: 2, explanation: '封装环境可能改变宿主和调度方式，供应商文档与真实工程模板决定调用接口。' },
   ],
-  sources: ['quickbuild', 'initialize', 'groupRun', 'tools', 'collection', 'disabled'],
+  sources: ['quickbuild', 'initialize', 'groupRun', 'tools', 'collection', 'disabled', 'terminal', 'resultStatus'],
 };

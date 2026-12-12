@@ -5,6 +5,8 @@ import { CodeViewer } from '../components/CodeViewer';
 import { CaliperReplay } from '../components/CaliperReplay';
 import { PmAlignPractice } from '../components/PmAlignPractice';
 import { FixturePractice } from '../components/FixturePractice';
+import { FixtureGuide } from '../components/FixtureGuide';
+import { FirstScript } from '../components/FirstScript';
 import { InspectionStation } from '../components/InspectionStation';
 import { MathBlock } from '../components/MathBlock';
 import { PickWorkbench } from '../components/PickWorkbench';
@@ -22,6 +24,7 @@ import { SourceList } from '../components/SourceList';
 import { StepDiagram } from '../components/StepDiagram';
 import { isPublished, lessonById, lessonOverview, publishedIds, type PublishedId } from '../content/catalog';
 import { lessons } from '../content/lessons';
+import { guideUrl, isGuideId, quickStarts, type ScriptId } from '../content/quick-start';
 import { completeLesson, useProgress, visitLesson } from '../domain/progress-store';
 import { Unavailable } from './Directory';
 
@@ -38,30 +41,65 @@ function Lesson({ id }: { id: PublishedId }) {
   const overview = lessonOverview[id];
   const next = publishedIds[publishedIds.indexOf(id) + 1];
   const { progress } = useProgress();
-  const { search } = useLocation();
-  const showBench = new URLSearchParams(search).get('bench') === '1';
+  const { search, key } = useLocation();
+  const query = new URLSearchParams(search);
+  const showBench = query.get('bench') === '1';
+  const step = query.get('step');
+  const section = query.get('section');
+  const guideOnly = id === '06' && isGuideId(step);
+  const scriptOnly = id === '02' && section === 'first-script';
+  let target = chapters.some((chapter) => chapter.id === section) ? section : null;
+  if (scriptOnly) target = section;
+  if (showBench || (id === '06' && query.has('bench'))) target = 'exercise';
+  if (guideOnly) target = 'guide';
+  const [question, linkToVm] = quickStarts[id];
+  const relatedScripts: Partial<Record<PublishedId, ScriptId>> = {
+    '01': 'clear', '02': 'clear', '03': 'contrast', '04': 'clear', '05': 'score', '06': 'bind', '07': 'contrast',
+  };
+  const drill = relatedScripts[id];
   const completed = Boolean(progress.lessons[id]?.completedAt);
 
   useEffect(() => { visitLesson(id); }, [id]);
   useEffect(() => {
-    if (!showBench) return;
+    if (!target) return;
     const frame = requestAnimationFrame(() => {
-      const exercise = document.getElementById('exercise');
-      exercise?.focus({ preventScroll: true });
-      exercise?.scrollIntoView({ block: 'start' });
+      const block = document.getElementById(target);
+      block?.focus({ preventScroll: true });
+      block?.scrollIntoView({ block: 'start' });
     });
     return () => { cancelAnimationFrame(frame); };
-  }, [id, showBench]);
+  }, [id, target, key, search]);
 
   return (
     <div className="page lesson-page">
-      <header className="lesson-heading">
+      <header className="lesson-heading quick-heading">
         <Link className="text-link" to="/curriculum"><ArrowLeft size={16} /> 课程目录</Link>
-        <div className="lesson-meta"><span className="label-pill">第 {id} 课</span><span><Clock size={15} /> 约 {overview.minutes} 分钟</span></div>
+        <div className="lesson-meta"><span className="label-pill">第 {id} 课</span><span><Clock size={15} /> 完整课程约 {overview.minutes} 分钟</span></div>
         <h1>{info?.title}</h1>
-        <p>{overview.summary}</p>
+        {id !== '06' && !scriptOnly && <p className="lesson-question">{question}</p>}
+        <p className="vm-bridge">{scriptOnly ? '像在 VM 里用条件分支一样，让脚本判断这一帧能否通过分数检查。' : linkToVm}</p>
+        {id !== '06' && !scriptOnly && <nav className="quick-jumps" aria-label="快速学习">
+          {id === '02' ? <Link className="button button-small button-primary" to="?section=first-script">试写第一个脚本</Link>
+            : <Link className="button button-small button-primary" to="?section=exercise">{lesson.exercise.simulator ? '先做实验' : '先看任务'}</Link>}
+          <Link className="button button-small" to="?section=setup">跟着配置</Link>
+          <Link className="button button-small" to="?section=code">读 C#</Link>
+          {drill && <Link className="button button-small" to={guideUrl(drill)}>练一行 C#</Link>}
+          <Link className="button button-small" to="?section=quiz">自测</Link>
+        </nav>}
       </header>
-      <div className="lesson-layout">
+      {id === '02' && <FirstScript />}
+      {scriptOnly && <Link className="text-link" to="?section=goal">继续第 02 课，学习获取工具对象 <ArrowRight size={14} /></Link>}
+      {id === '06' && <>
+        <FixtureGuide step={isGuideId(step) ? step : 'observe'} />
+        <nav className="quick-jumps full-lesson" aria-label="完整课程">
+          {guideOnly ? <Link className="text-link" to="?section=goal">展开完整课程 <ArrowRight size={14} /></Link> : <strong>完整课程</strong>}
+          <Link className="text-link" to="?section=setup">QuickBuild 配置</Link>
+          <Link className="text-link" to="?section=code">C# 逐行讲解</Link>
+          <Link className="text-link" to="?section=exercise">自由练习</Link>
+          <Link className="text-link" to="?section=quiz">自测</Link>
+        </nav>
+      </>}
+      {!guideOnly && !scriptOnly && <div className="lesson-layout">
         <article className="lesson-content">
           <section id="goal" className="lesson-section" tabIndex={-1}>
             <h2>学习目标</h2>
@@ -85,6 +123,7 @@ function Lesson({ id }: { id: PublishedId }) {
           </section>
           <section id="code" className="lesson-section" tabIndex={-1}>
             <h2>C# 代码案例</h2>
+            {drill && <Link className="text-link code-drill" to={guideUrl(drill)}>动手改一行，看看结果 <ArrowRight size={14} /></Link>}
             <div className="lesson-code-stack">
               <CodeViewer example={lesson.snippet} />
               {lesson.extraSnippets?.map((snippet) => <CodeViewer key={snippet.title} example={snippet} />)}
@@ -139,6 +178,8 @@ function Lesson({ id }: { id: PublishedId }) {
         </article>
         <aside className="chapter-nav" aria-label="本课目录">
           <strong>本课目录</strong>
+          {id === '02' && <button type="button" onClick={() => document.getElementById('first-script')?.scrollIntoView()}>第一个脚本</button>}
+          {id === '06' && <button type="button" onClick={() => document.getElementById('guide')?.scrollIntoView()}>回到跟练</button>}
           {chapters.map(({ id, label }) => (
             <button type="button" key={id} onClick={() => {
               const target = document.getElementById(id);
@@ -147,7 +188,7 @@ function Lesson({ id }: { id: PublishedId }) {
             }}>{label}</button>
           ))}
         </aside>
-      </div>
+      </div>}
     </div>
   );
 }

@@ -1,9 +1,23 @@
-import { ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Crosshair, ListChecks, ScanLine } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Code2, Crosshair, ListChecks, ScanLine } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Blueprint } from '../components/Blueprint';
+import { GuideDrawing } from '../components/GuideDrawing';
+import { guideIds, guideUrl, scriptIds } from '../content/quick-start';
+import { evaluateFixture, fixturePresets } from '../domain/fixture-practice';
 import { allLessons, lessonById, lessonOverview, publishedIds } from '../content/catalog';
 import { exercises } from '../domain/pick';
 import { useProgress } from '../domain/progress-store';
+import '../styles/quick-start.css';
+
+const preview = evaluateFixture(fixturePresets.moved.delta, true);
+const shortPath = [
+  ['05', '训练模板，找到工件', '?section=exercise'],
+  ['06', '让检测框跟随工件', '?step=observe'],
+  ['07', '用卡尺找到孔边', '?bench=1'],
+  ['02', '写第一个 ToolBlock 脚本', '?section=first-script'],
+  ['03', '读端子，改卡尺参数', '?section=code'],
+  ['04', '检查本帧结果，处理漏检', '?section=exercise'],
+];
 
 export function Workbench() {
   const { progress } = useProgress();
@@ -19,13 +33,16 @@ export function Workbench() {
   const last = progress.lastLesson?.id;
   const next = last && !completed.includes(last) ? last : publishedIds.find((id) => !completed.includes(id)) ?? last ?? '01';
   const lesson = lessonOverview[next];
+  const checked = progress.guideChecks;
+  const toPractice = guideIds.find((key) => !checked.includes(key));
+  const firstScript = scriptIds.find((key) => !checked.includes(key)) ?? 'score';
 
   return (
     <div className="page workbench">
       <div className="workbench-intro">
         <div>
           <h1>学习工作台</h1>
-          <p>从 VisionPro 工具配置到 C# 脚本与工位联调。</p>
+          <p>从熟悉的 VM 操作出发，练习 VP 工具与 C# 脚本。</p>
         </div>
         <div className="workbench-progress">
           <span>已完成课程</span>
@@ -33,7 +50,19 @@ export function Workbench() {
           <progress aria-label="已发布课程完成量" value={completed.length} max={publishedIds.length} />
         </div>
       </div>
-      <section className="lesson-hero" aria-labelledby="continue-title">
+      {toPractice ? <section className="lesson-hero start-hero" aria-labelledby="start-title">
+        <div className="hero-text">
+          <span className="hero-kicker"><ScanLine size={16} /> VP 快速上手 <span /> 第 06 课跟练</span>
+          <h2 id="start-title">让检测框跟着工件走</h2>
+          <p>先看工件转动时孔心怎么变，再接好定位和卡尺工具。动手改几行 C#，让程序在漏检时停下来。</p>
+          <div className="hero-actions">
+            <Link className="button button-primary" to={guideUrl(toPractice)}>{checked.length ? '继续跟练' : '开始跟练'} <ArrowRight size={16} /></Link>
+            <Link className="button" to={guideUrl(firstScript)}><Code2 size={16} /> 练 C#</Link>
+          </div>
+          <small>浏览器模拟 · 已通过 {checked.length}/{guideIds.length} 项</small>
+        </div>
+        <div className="hero-visual"><GuideDrawing preview pose={preview.pose} /></div>
+      </section> : <section className="lesson-hero" aria-labelledby="continue-title">
         <div className="hero-text">
           <span className="hero-kicker"><BookOpen size={15} aria-hidden="true" /> 当前课程 <span /> 第 {next} 课</span>
           <h2 id="continue-title">{lessonById.get(next)?.title}</h2>
@@ -44,12 +73,21 @@ export function Workbench() {
           </div>
         </div>
         <div className="hero-visual"><Blueprint lesson={next} /></div>
-      </section>
+      </section>}
+      <div className="resume-row">
+        {toPractice ? <Link to={'/lessons/' + next}>
+          <BookOpen size={16} /><span>当前课程</span><strong>{next} · {lessonById.get(next)?.title}</strong>
+          <b>{last ? '继续学习' : '开始学习'} <ArrowRight size={14} /></b>
+        </Link> : <Link to={guideUrl('observe')}>
+          <Check size={16} /><strong>VP 快速上手 · 已通过 {checked.length}/{guideIds.length} 项</strong>
+          <b>再练一次 <ArrowRight size={14} /></b>
+        </Link>}
+      </div>
 
-      <div className="workbench-grid">
+      <div className="workbench-grid study-paths">
         <section aria-labelledby="route-title">
           <div className="region-head">
-            <div><h2 id="route-title">学习路线</h2><p>第一阶段 · ToolBlock 与脚本</p></div>
+            <div><h2 id="route-title">学习路线</h2><p>从工具和脚本到四电芯检测</p></div>
             <Link className="text-link" to="/curriculum">全部 {allLessons.length} 课 <ChevronRight size={16} /></Link>
           </div>
           <ul className="course-list">
@@ -66,6 +104,14 @@ export function Workbench() {
           </ul>
         </section>
 
+        <section aria-labelledby="short-path-title">
+          <div className="region-head"><div><h2 id="short-path-title">核心功能速练</h2><p>定位 → 跟随 → 测量 → 脚本</p></div></div>
+          <nav className="short-path" aria-label="核心功能速练">
+            {shortPath.map(([id, title, query]) => <Link key={id} to={'/lessons/' + id + query}>
+              <span>{id}</span>{title}<ChevronRight size={15} />
+            </Link>)}
+          </nav>
+        </section>
         <section aria-labelledby="practice-title">
           <div className="region-head"><div><h2 id="practice-title">实战实验</h2><p>工位运动前的坐标与校验</p></div></div>
           <Link className="practice-card" to="/lab/single-pick">
@@ -93,7 +139,8 @@ export function Workbench() {
 
       <div className="workbench-grid knowledge-grid">
         <section className="knowledge-panel">
-          <h2><ListChecks size={19} aria-hidden="true" /> 已掌握知识<span>{mastered.length}</span></h2>
+          <h2><ListChecks size={19} aria-hidden="true" /> 已掌握知识 · 测验满分<span>{mastered.length}</span></h2>
+          <p>测验和动手跟练分开记录。<Link className="text-link" to={guideUrl(toPractice ?? 'observe')}>跟练已通过 {checked.length}/{guideIds.length} 项</Link></p>
           {mastered.length ? <ul>{mastered.map((id) => (
             <li key={id}><Link to={'/lessons/' + id}>{lessonById.get(id)?.title}</Link>
               <small>{lessonOverview[id].topics.join(' · ')}</small></li>
