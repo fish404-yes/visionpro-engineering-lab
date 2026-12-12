@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { Crosshair, ShieldCheck } from 'lucide-react';
 import { useId, useState } from 'react';
 import { placeMarks, taughtDirection, taughtGrip, taughtMidpoint, taughtSpacing } from '../domain/dual-mark';
@@ -73,6 +74,8 @@ export function RotationPractice() {
   const [fresh, setFresh] = useState(true);
   const id = useId();
   const result = evaluateRotation(taught, current, centerType === 'offset' ? eccentricPivot : { x: 0, y: 0 }, fresh);
+  useCaseReport([!!result.output && result.raw === -358, !fresh && !result.output, !!result.output && result.raw === 358],
+    result.output ? '相对角 ' + degrees(result.delta) : String(result.reason));
 
   return (
     <section className="pick-workbench rotation-workbench" aria-labelledby={id}>

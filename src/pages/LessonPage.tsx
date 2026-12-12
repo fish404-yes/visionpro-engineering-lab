@@ -23,6 +23,7 @@ import { Quiz } from '../components/Quiz';
 import { SourceList } from '../components/SourceList';
 import { StepDiagram } from '../components/StepDiagram';
 import { isPublished, lessonById, lessonOverview, publishedIds, type PublishedId } from '../content/catalog';
+import { isCase } from '../content/cases';
 import { lessons } from '../content/lessons';
 import { guideUrl, isGuideId, quickStarts, type ScriptId } from '../content/quick-start';
 import { completeLesson, useProgress, visitLesson } from '../domain/progress-store';
@@ -81,6 +82,7 @@ function Lesson({ id }: { id: PublishedId }) {
         {id !== '06' && !scriptOnly && <nav className="quick-jumps" aria-label="快速学习">
           {id === '02' ? <Link className="button button-small button-primary" to="?section=first-script">试写第一个脚本</Link>
             : <Link className="button button-small button-primary" to="?section=exercise">{lesson.exercise.simulator ? '先做实验' : '先看任务'}</Link>}
+          {isCase(id) && <Link className="button button-small" to={'/cases/' + id}>2D 排故跟练</Link>}
           <Link className="button button-small" to="?section=setup">跟着配置</Link>
           <Link className="button button-small" to="?section=code">读 C#</Link>
           {drill && <Link className="button button-small" to={guideUrl(drill)}>练一行 C#</Link>}
@@ -95,6 +97,7 @@ function Lesson({ id }: { id: PublishedId }) {
           {guideOnly ? <Link className="text-link" to="?section=goal">展开完整课程 <ArrowRight size={14} /></Link> : <strong>完整课程</strong>}
           <Link className="text-link" to="?section=setup">QuickBuild 配置</Link>
           <Link className="text-link" to="?section=code">C# 逐行讲解</Link>
+          <Link className="text-link" to="/cases/06">2D 排故跟练</Link>
           <Link className="text-link" to="?section=exercise">自由练习</Link>
           <Link className="text-link" to="?section=quiz">自测</Link>
         </nav>

@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { useState } from 'react';
 import { caliperWindow } from '../domain/inspection-station';
 import { cycleLabels, inspectionReplay, inspectReplayFrame } from '../domain/inspection-cycle';
@@ -16,6 +17,9 @@ export function InspectionCycle() {
   const current = history.at(-1);
   const reference = history[0]?.roi;
   const publication = current?.publication;
+  useCaseReport([history.length === 2 && publication?.frame === 102,
+    history.length === 5 && history[2].status === 'no-match' && history[3].status === 'old-image' && current?.status === 'old-pose',
+    publication?.frame === 106], current ? '第 ' + history.length + ' 轮 · ' + cycleLabels[current.status] : '等待图像');
   const { width, height } = matchImage;
 
   function advance() {

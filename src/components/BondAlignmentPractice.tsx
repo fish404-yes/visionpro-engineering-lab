@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { Crosshair, ShieldCheck } from 'lucide-react';
 import { useId, useState } from 'react';
 import {
@@ -69,6 +70,9 @@ export function BondAlignmentPractice() {
   const [compare, setCompare] = useState(true);
   const id = useId();
   const run = simulateBond(target, mode);
+  const valid = mode === 'normal' && !!run.output && compare;
+  useCaseReport([valid, mode === 'lower-old' && !run.output, valid && run.naiveError > 0],
+    run.output ? '直接相减残差 ' + run.naiveError.toFixed(2) + ' mm' : String(run.reason));
 
   return (
     <section className="pick-workbench bond-workbench" aria-labelledby={id}>

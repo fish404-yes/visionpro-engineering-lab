@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { ArrowRight, Download, ScanLine } from 'lucide-react';
 import { useId, useMemo } from 'react';
 import { Link } from 'react-router-dom';
@@ -93,6 +94,12 @@ export function InspectionStation({ mode }: { mode: 'fixture' | 'caliper' | 'cal
   const result = useMemo(() => step === 'caliper' && check.reason === null ? measureEdge(pixels, check) : null, [step, check, pixels]);
   const edge = result?.edge;
   const incoming = check.incoming;
+  const moved = current.recipe.kind === 'sample' && current.recipe.sample === 'moved';
+  const guided = useCaseReport(mode === 'fixture' ? [
+    ready && fault === 'none', ran && check.reason === 'roi-space', ready && moved && fault === 'none',
+  ] : [
+    !!edge && fault === 'none', ran && check.reason === 'no-match', moved && !!edge && fault === 'none',
+  ], '帧 ' + frame.id + ' · ' + (!ran ? '等待检查' : check.reason ? fixtureReasons[check.reason] : edge ? '边缘有效' : 'Fixture 通过'), undefined, mode !== 'calibration');
   const title = mode === 'fixture' ? 'Fixture 同帧排故' : mode === 'caliper' ? '同帧卡尺检测' : '同帧标定测量';
   const titleId = useId();
 
@@ -141,15 +148,15 @@ export function InspectionStation({ mode }: { mode: 'fixture' | 'caliper' | 'cal
       </div>
       <div className="inspection-actions">
         <button type="button" className="button button-small" onClick={() => setStationStep('fixture')}>运行 Fixture 检查</button>
-        {mode === 'fixture' && ready && (
+        {!guided && mode === 'fixture' && ready && (
           <Link className="button button-primary button-small" to="/lessons/07?bench=1">带本帧进入第 07 课 <ArrowRight size={16} /></Link>
         )}
         {mode !== 'fixture' && (
           <button type="button" className="button button-primary button-small" disabled={!ready}
             onClick={() => setStationStep('caliper')}>运行卡尺</button>
         )}
-        {mode === 'caliper' && <a className="text-link" href={sampleDownload} download><Download size={15} /> 下载 SDK 复验包</a>}
-        {mode === 'caliper' && edge && (
+        {!guided && mode === 'caliper' && <a className="text-link" href={sampleDownload} download><Download size={15} /> 下载 SDK 复验包</a>}
+        {!guided && mode === 'caliper' && edge && (
           <Link className="button button-small" to="/lessons/08?bench=1">带本帧边缘进入第 08 课 <ArrowRight size={16} /></Link>
         )}
       </div>

@@ -50,7 +50,7 @@ export function ProgressDialog() {
             <X size={19} />
           </button>
         </div>
-        <p className="dialog-description">导入 JSON 可合并已完成课程、最近测验、实验记录和跟练通过项。练习中输入的代码不写入备份。</p>
+        <p className="dialog-description">导入 JSON 可合并已完成课程、最近测验、实验记录、跟练和 2D 案例通过项。练习中输入的代码不写入备份。</p>
         <div className="dialog-actions">
           <button className="button button-primary" type="button" onClick={download}><Download size={16} /> 导出 JSON</button>
           <button className="button" type="button" onClick={() => input.current?.click()}><FolderUp size={16} /> 导入 JSON</button>

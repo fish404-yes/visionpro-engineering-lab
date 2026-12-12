@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { Camera, Crosshair, ShieldCheck } from 'lucide-react';
 import { useId, useState } from 'react';
 import {
@@ -78,6 +79,10 @@ export function EyeInHandPractice() {
   const [useLive, setUseLive] = useState(false);
   const id = useId();
   const run = evaluateEyeFrame(frame, live, useLive);
+  const moved = live.sequence !== frame.atExposure.sequence;
+  const bound = moved && !useLive && !!run.output && run.deviation < 1e-9;
+  useCaseReport([bound, moved && useLive && !run.output && run.deviation > 0, bound],
+    '曝光 / 所选 ' + frame.atExposure.sequence + ' / ' + run.selected.sequence + ' · 偏差 ' + run.deviation.toFixed(2) + ' mm');
 
   function updatePose(flange: Pose) {
     setLive((previous) => ({ sequence: previous.sequence + 1, flange }));

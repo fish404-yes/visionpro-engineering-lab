@@ -1,0 +1,30 @@
+.case-page h1 { font-size: clamp(21px, 3vw, 29px); margin: 16px 0 8px; }
+.case-page h1 code, .case-row code { color: var(--blue); }
+.case-page > p, .case-group p, .case-task p { color: var(--body); line-height: 1.75; margin: 6px 0 16px; font-size: 14px; }
+.case-line, .case-result { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+.case-line > :first-child { margin-right: auto; color: var(--ink); }
+.case-group { margin-top: 32px; }
+.case-group h2 { margin: 0; font-size: 19px; }
+.case-row { display: grid; align-items: center; grid-template-columns: 2em 1fr auto auto; gap: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--body); font-size: 14px; }
+.case-row + .case-row { border-top: none; }
+.case-row strong { color: var(--ink); font-size: 15px; }
+.case-row small { display: block; margin-top: 5px; color: var(--muted); }
+.case-row:hover, .case-tabs button:hover { background: var(--hover); }
+.case-tabs { display: grid; grid-template-columns: repeat(4, 1fr); }
+.case-tabs button { padding: 12px 0; font-size: 14px; color: var(--muted); border: 0; border-bottom: 2px solid var(--line); background: var(--subtle); cursor: pointer; }
+.case-tabs [aria-pressed=true] { color: var(--blue); font-weight: 700; border-color: currentColor; background: var(--blue-bg); }
+.case-task { background: var(--surface); border: 1px solid var(--line); border-top: none; padding: 15px 18px; line-height: 1.7; font-size: 15px; overflow-wrap: anywhere; }
+.case-task summary { cursor: pointer; color: var(--blue); font-size: 13px; margin-top: 7px; }
+.case-code { margin: 14px 0; padding: 16px; background: var(--subtle); }
+.case-code input { font-family: monospace; color: var(--ink); background: var(--surface); border: 1px solid var(--blue); border-radius: 4px; padding: 7px; font-size: 16px; width: 12ch; max-width: 100%; }
+.case-result { position: sticky; top: var(--header-height); z-index: 4; background: var(--subtle); border: 1px solid var(--line); border-top: none; padding: 9px 15px; margin-bottom: 16px; flex-wrap: nowrap; justify-content: space-between; }
+.case-result[data-ok=true] { background: var(--good-bg); color: var(--good); }
+.case-result .button { flex-shrink: 0; }
+.case-page > .case-limit { font-size: 13px; }
+@media (max-width: 600px) {
+  .case-tabs button, .case-result { font-size: 12px; }
+  .case-task, .case-result, .case-row { padding: 10px; }
+  .case-line { gap: 9px; font-size: 12px; }
+  .case-row { grid-template-columns: auto 1fr auto auto; }
+  .case-task { font-size: 14px; }
+}

@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { Crosshair, ScanLine, ShieldCheck } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import {
@@ -61,6 +62,9 @@ export function NinePointPractice() {
   const pairs = useMemo(() => calibrationPoints(scene), [scene]);
   const fit = useMemo(() => fitted ? fitAffine(pairs.training) : null, [fitted, pairs]);
   const result = judgeCalibration(fit, pairs.independent, probe, verified, fresh);
+  const passed = scene === 'standard' && !!result.output;
+  useCaseReport([passed, scene === 'plane-shift' && verified && !!result.errors && !result.output, passed],
+    result.output ? '独立点通过' : !fitted ? '等待拟合' : String(result.reason ?? '检查点表'));
   const selectedPair = pairs.training[selected];
 
   function selectScene(next: CalibrationScene) {

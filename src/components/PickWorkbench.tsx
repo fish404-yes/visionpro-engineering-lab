@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { Activity, Check, CircleAlert, Crosshair, RotateCcw, ShieldCheck } from 'lucide-react';
 import { useId, useState } from 'react';
 import { defaultInputs, evaluatePick, exercises, getExerciseCredit, type PickInputs } from '../domain/pick';
@@ -103,6 +104,9 @@ export function PickWorkbench({ embedded = false }: { embedded?: boolean }) {
   const [feedback, setFeedback] = useState('');
   const { progress } = useProgress();
   const run = evaluatePick(input);
+  const creditNow = getExerciseCredit(run);
+  useCaseReport([creditNow === 'nominal', creditNow === 'bounds', creditNow === 'stale'],
+    run.output ? 'Base ' + formatXY(run.output, 'mm') : run.checks.filter(c => c.passed === false).map(c => c.error).join(' · '));
 
   function change(next: PickInputs, preset: string | null = null) {
     setInput(next);

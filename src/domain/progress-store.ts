@@ -89,6 +89,12 @@ export function recordExercise(id: ExerciseId) {
   update((progress) => ({ ...progress, labChecks: [...new Set([...progress.labChecks, id])] }));
 }
 
+export function recordCaseCheck(key: string) {
+  if (!snapshot.progress.caseChecks.includes(key)) {
+    update(progress => ({ ...progress, caseChecks: [...new Set([...progress.caseChecks, key])] }));
+  }
+}
+
 export function recordGuideCheck(id: GuideId) {
   if (snapshot.progress.guideChecks.includes(id)) return;
   update((progress) => ({ ...progress, guideChecks: [...new Set([...progress.guideChecks, id])] }));

@@ -106,6 +106,7 @@ export function Workbench() {
 
         <section aria-labelledby="short-path-title">
           <div className="region-head"><div><h2 id="short-path-title">核心功能速练</h2><p>定位 → 跟随 → 测量 → 脚本</p></div></div>
+          <Link className="text-link" to="/cases">2D 案例跟练 · 已通过 {progress.caseChecks.length}/44 项 <ArrowRight size={15} /></Link>
           <nav className="short-path" aria-label="核心功能速练">
             {shortPath.map(([id, title, query]) => <Link key={id} to={'/lessons/' + id + query}>
               <span>{id}</span>{title}<ChevronRight size={15} />

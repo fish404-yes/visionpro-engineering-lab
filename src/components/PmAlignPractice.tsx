@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { ArrowRight, Crosshair, ScanLine } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -48,6 +49,14 @@ export function PmAlignPractice() {
   const match = evaluateMatch({ training, scene, centerX, width, minScore });
   const pose = match.accepted ? readPracticePose(match.accepted, origin, space) : null;
   const [headline, detail] = statusText[match.status];
+  const standard = training === 'full' && origin === 'center' && space === 'pixel';
+  const guided = useCaseReport([
+    standard && scene === 'normal' && !!pose,
+    standard && scene === 'similar' && match.status === 'ambiguous',
+    standard && scene === 'similar' && width === 120 && match.accepted?.score === 0.94 && match.candidates.length === 1,
+  ], headline + ' · 候选 ' + match.candidates.length, () => {
+    if (pose && match.accepted) captureStationFrame({ kind: 'lesson05', scene, origin, space, accepted: { ...pose, score: match.accepted.score } });
+  });
 
   return (
     <section className="pmalign-practice" aria-labelledby="pmalign-practice-title">
@@ -138,11 +147,11 @@ export function PmAlignPractice() {
               <div><dt>显示角度</dt><dd>{pose ? pose.degrees.toFixed(1) + '°' : '—'}</dd></div>
             </dl>
             {space === 'metric' && <p className="pma-space-note">示例以图像中心为零点，比例 0.2 mm/px，X 向右、Y 向下。</p>}
-            <button className="button button-primary button-small" type="button" disabled={!pose} onClick={() => {
+            {!guided && <button className="button button-primary button-small" type="button" disabled={!pose} onClick={() => {
               if (!pose || !match.accepted) return;
               captureStationFrame({ kind: 'lesson05', scene, origin, space, accepted: { ...pose, score: match.accepted.score } });
               navigate('/lessons/06?bench=1');
-            }}>带本帧进入第 06 课 <ArrowRight size={15} /></button>
+            }}>带本帧进入第 06 课 <ArrowRight size={15} /></button>}
           </div>
         </div>
       </section>

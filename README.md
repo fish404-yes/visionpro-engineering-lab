@@ -4,6 +4,16 @@
 
 [打开学习工作台](https://fish404-yes.github.io/visionpro-engineering-lab/)
 
+## 2D 案例跟练
+
+在 [11 个现场案例](https://fish404-yes.github.io/visionpro-engineering-lab/#/cases) 中任选一题，按「看结果 → 造故障 → 再验证 → 写 C#」练习。每次核对使用当前模拟器的状态。C# 填空只检查约定的答案，可从页面顶部进入完整配置和逐行讲解。
+
+- [定位与测量](https://fish404-yes.github.io/visionpro-engineering-lab/#/cases/05) 先训练完整特征，切换相似件，缩小搜索范围。核对第三步后，进入 Fixture 查看带过来的工件。同一标签页内可继续传递卡尺边缘和帧号。
+- [抓取与标定](https://fish404-yes.github.io/visionpro-engineering-lab/#/cases/09) 在固定相机上练习越界、点序、跨角度边界和换平面复验。
+- [手眼、贴合与循环](https://fish404-yes.github.io/visionpro-engineering-lab/#/cases/13) 区分曝光位姿、贴合周期和检测帧号。所有运动结果仅供离线学习。
+
+44 个检查点独立保存，可随学习记录导入导出。刷新后按通过项继续。临时参数和输入的代码不放进备份，重新进入时可展开「回看前面操作」还原工况。
+
 ## 快速上手
 
 1. 先做[第 06 课跟练](https://fish404-yes.github.io/visionpro-engineering-lab/#/lessons/06?step=observe)。观察产品坐标跟随、完成三处接线、练习五条 C# 语句，最后换工件做两次定位和一次漏检验证。可跳转任一步，八个操作通过项随学习记录合并。

@@ -1,3 +1,4 @@
+import { isCaseCheck } from '../content/cases.ts';
 import { isPublished, type PublishedId } from '../content/catalog.ts';
 import { isGuideId, type GuideId } from '../content/quick-start.ts';
 import { exercises, type ExerciseId } from './pick.ts';
@@ -23,9 +24,11 @@ export interface Progress {
   lessons: Partial<Record<PublishedId, LessonRecord>>;
   labChecks: ExerciseId[];
   guideChecks: GuideId[];
+  caseChecks: string[];
 }
 
 export const emptyProgress: Progress = {
+  caseChecks: [],
   format: progressFormat, version: 1, lastLesson: null, lessons: {}, labChecks: [], guideChecks: [],
 };
 
@@ -84,7 +87,9 @@ export function parseProgress(text: string): Progress {
   // Backups from before the guided exercises have no guideChecks field.
   const checks = input.guideChecks === undefined ? [] : input.guideChecks;
   if (!Array.isArray(checks) || !checks.every(isGuideId)) throw new Error('跟练记录格式有误。');
-  return { ...emptyProgress, lastLesson, lessons, labChecks, guideChecks: [...new Set(checks)] };
+  const cases = input.caseChecks === undefined ? [] : input.caseChecks;
+  if (!Array.isArray(cases) || !cases.every(isCaseCheck)) throw new Error('2D 案例记录格式有误。');
+  return { ...emptyProgress, lastLesson, lessons, labChecks, guideChecks: [...new Set(checks)], caseChecks: [...new Set(cases)] };
 }
 
 function latest<T extends { at: string }>(left: T | null, right: T | null): T | null {
@@ -110,5 +115,6 @@ export function mergeProgress(local: Progress, incoming: Progress): Progress {
     lastLesson: latest(local.lastLesson, incoming.lastLesson),
     labChecks: [...new Set([...local.labChecks, ...incoming.labChecks])],
     guideChecks: [...new Set([...local.guideChecks, ...incoming.guideChecks])],
+    caseChecks: [...new Set([...local.caseChecks, ...incoming.caseChecks])],
   };
 }

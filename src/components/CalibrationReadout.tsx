@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { useId, useState } from 'react';
 import { calibratedSpace, projectCalibration, type MappingDirection } from '../domain/calibration-practice';
 import { matchImage, millimetersPerPixel } from '../domain/pmalign-practice';
@@ -17,6 +18,8 @@ export function CalibrationReadout({ point, pixelPose, usesCalibratedParent, req
   const titleId = useId();
   const result = projectCalibration(point, pixelPose, halfGrid ? 0.5 : 1, calibrated, direction);
   const from = direction === 'to-mm' ? 'Product' : calibratedSpace;
+  useCaseReport([!!result?.mm && !halfGrid, !!point && calibrated && direction === 'reversed' && !result?.mm, !!result?.mm && halfGrid],
+    result?.mm ? coordinates(result.mm) + ' mm' : point ? '毫米输出已拦截' : '等待卡尺边缘');
   const to = direction === 'to-mm' ? calibratedSpace : 'Product';
 
   const product = <li><div><strong>产品空间 <code>Product</code></strong><span>随工件 · 模板单位</span></div>

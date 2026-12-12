@@ -17,6 +17,7 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
 const mainNav = [
   { link: '/', label: '学习工作台', icon: LayoutGrid },
   { link: '/curriculum', label: '课程目录', icon: BookOpen },
+  { link: '/cases', label: '2D 案例跟练', icon: ScanLine },
   { link: '/lab/single-pick', label: '单点抓取实验', icon: Crosshair },
   { link: '/sources', label: '官方资料', icon: FileText },
 ];

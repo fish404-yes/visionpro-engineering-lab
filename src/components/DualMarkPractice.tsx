@@ -1,3 +1,4 @@
+import { useCaseReport } from './case-report';
 import { Crosshair, ShieldCheck } from 'lucide-react';
 import { useId, useState } from 'react';
 import {
@@ -92,6 +93,9 @@ export function DualMarkPractice() {
   const a = preset === 'swapped' ? markB : markA;
   const b = preset === 'missing' ? null : preset === 'swapped' ? markA : markB;
   const result = evaluateDualMark(a, b, request, ready);
+  useCaseReport([preset === 'nominal' && !!result.output, preset === 'swapped' && !result.output,
+    preset === 'spacing' && Math.abs(spacing - taughtSpacing) > spacingTolerance && !result.output],
+    result.output ? '相对角 ' + number(result.relative?.angle, '°') : String(result.reason));
   const sliders = [
     { label: '当前中点 u', value: center.x, min: 155, max: 525, unit: 'px', update: (x: number) => setCenter({ ...center, x }) },
     { label: '当前中点 v', value: center.y, min: 115, max: 365, unit: 'px', update: (y: number) => setCenter({ ...center, y }) },
